@@ -274,17 +274,45 @@ module pi_standoffs() {
 }
 
 module lid_screw_bosses() {
-    boss_h = min(10, inner_z - 1);
+    // Full-height posts: tops meet the lid so M3 screws have something to bite.
+    // Earlier builds only raised ~10 mm stubs from the floor — useless at the rim.
+    boss_h = inner_z;
+    pilot_depth = use_heatset_inserts ? heatset_depth : 14;
     id = use_heatset_inserts ? heatset_id : lid_boss_id;
+    brace_t = 2.0;
     for (b = lid_bosses) {
-        translate([b[0], b[1], floor_t]) {
+        bx = b[0];
+        by = b[1];
+        // Distances from boss centre to inner faces of the nearest walls
+        to_left = bx - wall;
+        to_right = outer_x - wall - bx;
+        to_front = by - wall;
+        to_back = outer_y - wall - by;
+        translate([bx, by, floor_t]) {
             difference() {
                 union() {
                     cylinder(d = boss_d, h = boss_h);
-                    cylinder(d1 = boss_d + 2.5, d2 = boss_d, h = 2.0);
+                    cylinder(d1 = boss_d + 3.0, d2 = boss_d, h = 3.0);
+                    // Ribs tying each corner post to the two nearest walls
+                    if (to_left <= to_right)
+                        translate([-to_left, -brace_t / 2, 0])
+                            cube([to_left, brace_t, boss_h]);
+                    else
+                        translate([0, -brace_t / 2, 0])
+                            cube([to_right, brace_t, boss_h]);
+                    if (to_front <= to_back)
+                        translate([-brace_t / 2, -to_front, 0])
+                            cube([brace_t, to_front, boss_h]);
+                    else
+                        translate([-brace_t / 2, 0, 0])
+                            cube([brace_t, to_back, boss_h]);
                 }
-                translate([0, 0, boss_h - (use_heatset_inserts ? heatset_depth : boss_h) - eps])
-                    cylinder(d = id, h = (use_heatset_inserts ? heatset_depth : boss_h) + 2 * eps);
+                // Pilot / insert only in the top — leave the column mostly solid
+                translate([0, 0, boss_h - pilot_depth - eps])
+                    cylinder(d = id, h = pilot_depth + 2 * eps);
+                // Lead-in chamfer at the rim for the screw tip
+                translate([0, 0, boss_h - 1.2])
+                    cylinder(d1 = id, d2 = id + 1.6, h = 1.2 + eps);
             }
         }
     }

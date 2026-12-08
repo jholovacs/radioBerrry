@@ -48,7 +48,7 @@ Printed size is about **149 × 82 × 69 mm** (XYZ). The extra length opposite Et
 | --- | --- | --- |
 | Printed base + lid | 1 each | PETG preferred near the PA |
 | M2.5 × 8–10 mm | 4 | Pi into base standoffs |
-| M3 × 8–12 mm | 4 | Lid corners |
+| M3 × 8–12 mm | 4 | Lid into full-height corner posts in the base |
 | M3 × 16–20 mm + nuts | 4 | Fan to lid |
 | 50 × 50 mm 5 V fan | 1 | Kit fan; exhaust out the lid |
 | Panel DC jack 5.5 × 2.1 mm | 1 | Or route the AURSINC 8.4 V pigtail through that hole |

@@ -1,56 +1,69 @@
-# Radioberry enclosure (Pi 4B + HAT + preamp)
+# Radioberry enclosure (AURSINC Pi 4B + HAT + preamp V2)
 
-3D-printable case for a Raspberry Pi 4 Model B with a Radioberry HAT and preamp / PA board stacked on top (AURSINC-style or the open-source [pa3gsb](https://github.com/pa3gsb/Radioberry-2.x) preamp).
+3D-printable case for a genuine **AURSINC** Radioberry on a Raspberry Pi 4 Model B with the matching preamp / PA board stacked on top.
 
 ## What you get
 
 | Piece | File | Role |
 | --- | --- | --- |
-| Base | `stl/base.stl` | Tub with Pi standoffs, port cutouts, vents, lid bosses |
-| Lid | `stl/lid.stl` | 50 mm exhaust fan mount, ANT access hole, hex vents |
+| Base | `stl/base.stl` | Tub with Pi standoffs, port cutouts, RF jumper bay, vents |
+| Lid | `stl/lid.stl` | 50 mm exhaust fan mount + hex vents |
 
-Source of truth is the parametric model: `radioberry-case.scad`.
+Source of truth: `radioberry-case.scad`.
 
 ![Assembly preview](renders/assembly.png)
 
-Printed size is about **108 × 84 × 69 mm** (XYZ). Height clears a Pi 4B + Radioberry + preamp stack with a 50 mm exhaust fan on the lid.
+Printed size is about **149 × 82 × 69 mm** (XYZ). The extra length opposite Ethernet is the internal RF jumper bay.
 
 | Base | Lid |
 | --- | --- |
 | ![Base](renders/base.png) | ![Lid](renders/lid.png) |
 
+## AURSINC layout this case assumes
+
+```
+        GPIO / rear                    8.4 VDC jack only
+     ┌──────────────────────────────────────────────────┐
+  RF │  [RX/TX SMA jumpers]  │ Pi + Radioberry + Preamp │ Eth/USB
+ bay │     ~50 mm internal   │                          │ + ANT
+     │     (stay inside)     │                          │ bulkhead
+     └──────────────────────────────────────────────────┘
+        power / HDMI / A/V
+```
+
+- Radioberry **RX/TX** SMAs face the **SD-card end** (opposite Ethernet). The kit SMA jumpers to the preamp live in the left bay and **do not** exit the case.
+- Preamp **ANT** faces the **Ethernet/USB end**, but the preamp/HAT does not stick out as far as the Pi USB/Eth shells. Antenna leaves through a **panel SMA bulkhead** on that wall; use a short internal jumper from the board ANT jack to the bulkhead.
+- Rear (GPIO) wall has **one** service hole: **8.4 VDC** for the preamp (panel 5.5×2.1 jack or the AURSINC pigtail). No SDR-port holes there.
+
 ## Features
 
-- **Pi ports:** USB-C, both micro-HDMI, 3.5 mm A/V, Gigabit Ethernet, USB 3 / USB 2 stacks, microSD slot
-- **Antenna:** Lid hole over the preamp edge-mount ANT SMA for a direct cable or right-angle adapter; optional rear-wall SMA bulkhead hole for a short internal jumper
-- **Preamp power:** Rear-wall hole for a panel 5.5 × 2.1 mm DC jack (or the AURSINC pigtail as a strain-relieved cable exit) — intended for **8.4 VDC** (board range typically 6–8.4 V; not from the Pi 5 V rail)
-- **MIC/PTT:** Optional 3.5 mm cutout on the rear wall (disable in the Customizer if your board has no jack)
-- **Cooling:** 50 × 50 mm fan on the lid (40 mm M3 hole pattern, printed finger guard), intake slots on front / left / rear
+- All Pi 4B ports: USB-C, both micro-HDMI, 3.5 mm A/V, Gigabit Ethernet, USB 3 / USB 2, microSD (card swaps are easiest with the lid off because of the RF bay depth)
+- Ethernet-end **ANT bulkhead** with inner nut pocket
+- Rear **8.4 V** feed for the preamp (not from the Pi 5 V rail)
+- 50 × 50 mm lid fan (40 mm M3 pattern, printed spoke guard) + intake slots
 
 ## Hardware BOM
 
 | Item | Qty | Notes |
 | --- | --- | --- |
-| Printed base + lid | 1 each | PETG preferred near the PA; PLA is fine for a shack RX/TX light-duty box |
-| M2.5 × 8–10 mm screws | 4 | Pi into base standoffs |
-| M3 × 8–12 mm screws | 4 | Lid into corner bosses (or heat-set inserts) |
-| M3 × 16–20 mm screws + nuts | 4 | 50 mm fan to lid |
-| 50 × 50 mm 5 V fan | 1 | The small fan shipped with many Radioberry kits; wire to the Radioberry fan header or a spare 5 V rail |
-| Panel DC jack 5.5 × 2.1 mm | 1 | Centre-positive unless your supply/board say otherwise |
-| SMA bulkhead jack (optional) | 1 | Fits rear hole; jumper to preamp ANT |
-| Short SMA jumper (optional) | 1 | Board ANT → bulkhead |
-| Stick-on rubber feet Ø10 mm | 4 | Seat in the underside wells |
+| Printed base + lid | 1 each | PETG preferred near the PA |
+| M2.5 × 8–10 mm | 4 | Pi into base standoffs |
+| M3 × 8–12 mm | 4 | Lid corners |
+| M3 × 16–20 mm + nuts | 4 | Fan to lid |
+| 50 × 50 mm 5 V fan | 1 | Kit fan; exhaust out the lid |
+| Panel DC jack 5.5 × 2.1 mm | 1 | Or route the AURSINC 8.4 V pigtail through that hole |
+| SMA bulkhead jack | 1 | Ethernet-end wall |
+| Short SMA jumper | 1 | Board ANT → bulkhead (internal) |
+| Kit RX/TX SMA jumpers | 2 | Radioberry ↔ preamp, coiled in the left bay |
+| Rubber feet Ø10 mm | 4 | Underside wells |
 
 ## Print settings
 
-- **Layer height:** 0.20 mm (0.16 mm if you want cleaner port edges)
+- **Layer height:** 0.20 mm
 - **Perimeters:** 3
-- **Infill:** 25–30% gyroid or grid
-- **Supports:** none required if you print base open-side up and lid fan-recess up
-- **Material:** PETG for heat near the preamp FETs; avoid soft TPU for the shell
-- **Orientation:** base floor on bed; lid with the mating lip down (fan recess faces up)
-
-Generate fresh STLs after parameter tweaks:
+- **Infill:** 25–30%
+- **Supports:** none — base open-side up; lid mating-lip down (fan recess up)
+- **Material:** PETG near the preamp FETs
 
 ```bash
 openscad -o stl/base.stl -D 'part="base"' radioberry-case.scad
@@ -61,32 +74,26 @@ Or: `make -C enclosure stl`
 
 ## Assembly
 
-1. Fit the Pi on the four standoffs; secure with M2.5 screws. Do **not** power anything yet.
-2. Stack Radioberry, then preamp, with the kit standoffs / columns. Connect RX/TX SMA jumpers between HAT and preamp as your board docs require.
-3. Install the rear DC jack (or route the 8.4 V pigtail through that hole and knot/strain-relieve inside). Wire to the preamp power input — **observe polarity**.
-4. Optional: mount an SMA bulkhead in the rear ANT hole and jumper to the preamp ANT jack. Otherwise leave the lid ANT hole clear for a direct cable.
-5. Mount the 50 mm fan on the **outside** of the lid as exhaust (airflow out of the box). Guard is printed in the lid.
-6. Drop the lid into the registration lip; fasten with four M3 screws.
-7. Apply rubber feet. Power the Pi from USB-C as usual; power the preamp from the 8.4 V feed separately.
+1. Mount the Pi on the four standoffs (M2.5). Stack Radioberry, then preamp, with the kit columns.
+2. Dress the **RX and TX** SMA jumpers in the left bay — keep them inside; do not exit a wall.
+3. Fit the Ethernet-end **ANT bulkhead**. Jumper board ANT → bulkhead with a short SMA lead.
+4. Install the rear **8.4 V** jack (or strain-relieve the AURSINC pigtail). Observe polarity on the preamp input.
+5. Mount the 50 mm fan on the lid as **exhaust**. Close the lid with four M3 screws.
+6. Power the Pi from USB-C; power the preamp from 8.4 V separately.
 
-## Tuning the fit
+## Tuning
 
-Open `radioberry-case.scad` in OpenSCAD (Customizer) and adjust:
-
-| Parameter | When to change it |
+| Parameter | When to change |
 | --- | --- |
-| `stack_clearance_z` | Lid hits the preamp / heatsink / fan wires — increase; too much rattle — decrease |
-| `ant_x_from_pi`, `ant_y_from_pi`, `ant_z_above_pcb` | After you measure your stacked ANT SMA centre |
-| `dc_jack_x_from_pi`, `dc_jack_z_above_pcb` | Align with your pigtail or barrel location |
-| `include_mic_cutout` | Set `false` if unused |
-| `include_ant_bulkhead` | Set `false` if you only use the lid ANT hole |
-| `use_heatset_inserts` | Set `true` and use M3 short inserts in the lid bosses |
-| `fan_cx_from_pi`, `fan_cy_from_pi` | Move the exhaust over the hottest area of your stack |
+| `rf_jumper_bay` | More/less room for the RX/TX loom (default 50 mm) |
+| `ant_y_from_pi`, `ant_z_above_pcb` | After measuring your stacked ANT SMA centre |
+| `dc_jack_x_from_pi`, `dc_jack_z_above_pcb` | Align with your pigtail/jack |
+| `stack_clearance_z` | Lid clearance over heatsinks / fan leads |
+| `include_mic_cutout` | Set `true` if you use the preamp MIC/PTT jack |
+| `use_heatset_inserts` | M3 short inserts in lid bosses |
 
 Coordinates match the Raspberry Pi 4 mechanical drawing: origin at the PCB corner near USB-C / SD, +X toward Ethernet, +Y toward GPIO.
 
-Preamp ANT / power positions are taken from the open-source Radioberry preamp layout (65 × 56 mm HAT outline). AURSINC V2 clones are close but not identical — measure once and punch the Customizer values.
-
 ## License
 
-Project license is MIT (see `/LICENSE`). Raspberry Pi is a trademark of Raspberry Pi Ltd. Radioberry is the work of pa3gsb and contributors.
+MIT — see `/LICENSE`. Raspberry Pi is a trademark of Raspberry Pi Ltd. Radioberry is the work of pa3gsb and contributors; AURSINC is a commercial build of that ecosystem.

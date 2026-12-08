@@ -17,9 +17,10 @@ Run this **on the machine that already reaches the Pi** (not a cloud agent on th
 
 ```bash
 ./scripts/setup-radioberry-ssh-key.sh youruser@radioberry01
+# defaults HostName to 10.10.24.46; override with --hostname if needed
 ```
 
-That installs an `ed25519` key, copies the public half to `authorized_keys`, and (unless you pass `--no-sudo`) adds a NOPASSWD sudoers drop-in. Sudo itself does not use your SSH private key — key login plus NOPASSWD is the usual combo.
+That installs an `ed25519` key, copies the public half to `authorized_keys`, writes an SSH `Host radioberry01` entry pointing at **10.10.24.46**, and (unless you pass `--no-sudo`) adds a NOPASSWD sudoers drop-in. Sudo itself does not use your SSH private key — key login plus NOPASSWD is the usual combo.
 
 ## License
 

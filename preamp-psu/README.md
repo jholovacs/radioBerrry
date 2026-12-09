@@ -16,6 +16,7 @@ KiCad **10** project for a PCBWay-assemblable sidecar supply:
 | `bom/preamp-psu-bom.csv` | Assembly BOM with MPN hints |
 | `export/` | ERC/DRC reports, netlist, Gerber notes |
 | `scripts/generate_*.py` | Regenerators (schematic / PCB) |
+| `enclosure/` | 3D-printable case (Powerpole VIN, barrel VOUT, USB-C) |
 
 ## Block diagram
 
@@ -83,24 +84,21 @@ bom/preamp-psu-bom.csv
 export/preamp-psu.net       (optional IPC / internal)
 ```
 
-## ESP32 voltage set + monitor
+## Specs, flash, test & troubleshoot
 
-| Function | Hardware | Notes |
-| --- | --- | --- |
-| **Set** VOUT | MCP4725 (I²C) → FB inject on LM2596 | Hardware adj about **1.2–12 VDC**; clamp firmware to **5.0–8.0 V** for preamp (defaults) |
-| **Monitor** V / I | INA219 (I²C) on high-side shunt | Bus voltage ≈ regulated rail; ≈ VOUT when ENABLE on |
-| ENABLE | GPIO4 → Q4/Q3 P-FET | Boot with output **off** |
+See **[BRINGUP.md](BRINGUP.md)** for:
 
-I²C: SDA=GPIO21, SCL=GPIO22. Wi-Fi for Home Assistant.
+- Electrical specs and firmware defaults (ENABLE off, 5.0–8.0 V clamp)
+- Test-point map, ESP32 GPIO / I²C addresses
+- CP2102N flash (esptool / Arduino / ESPHome) and BOOT/EN buttons
+- Step-by-step bring-up and fault tables (rails, USB, I²C, VOUT)
 
-Full ESPHome/firmware YAML can follow once the first PCB is validated.
+### Quick bring-up
 
-## Bring-up order
-
-1. Apply 13.8 V with no load — check +5V (TP2) and +3V3 (TP3).
-2. USB-C enumerate CP2102N; flash ESP32.
-3. Set DAC for ~6.5 V mid-range; enable output; measure VOUT (TP6); calibrate DAC map for **5.0–8.0 V**.
-4. Connect preamp; confirm voltage/current on INA219.
+1. 13.8 V no load — TP2 (+5 V), TP3 (+3.3 V); TP6 ≈ 0 (ENABLE off)
+2. USB-C → flash ESP32 (keep GPIO4 low)
+3. DAC mid (~6.5 V) → ENABLE → measure TP6 / J3; calibrate **5.0–8.0 V**
+4. Preamp load; compare INA219 to a meter
 
 ## Callsign / project
 

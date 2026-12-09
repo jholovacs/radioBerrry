@@ -38,7 +38,9 @@ Open these first (no KiCad skill required):
 - **U4** MCP4725 set · **U7** INA219 monitor · **Q3** enable FET
 - **TP1/TP2/TP4–TP6** on south row; **TP3 (+3V3)** at (60, 55) in the pour
 
-## Bring-up order
+## Bring-up / flash / troubleshoot
+
+Full procedure, specs, and fault tables: **[../BRINGUP.md](../BRINGUP.md)**.
 
 1. 13.8 V no load — TP2 (+5V), TP3 (+3V3)
 2. USB-C enumerate; flash ESP32 (ENABLE off)

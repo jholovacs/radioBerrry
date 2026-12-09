@@ -1,0 +1,19 @@
+# Python
+**/__pycache__/
+*.py[cod]
+
+# KiCad local / lock
+*.kicad_prl
+*-backups/
+*.lck
+
+# preamp-psu scratch ERC / bisect artifacts
+preamp-psu/export/bisect.*
+preamp-psu/export/kempty.*
+preamp-psu/export/kiutils_empty.*
+preamp-psu/export/minimal.*
+preamp-psu/export/min.rpt
+preamp-psu/export/input_fixed.*
+preamp-psu/export/erc_*.rpt
+preamp-psu/export/freerouting.log
+preamp-psu/export/previews/usb_detail.png

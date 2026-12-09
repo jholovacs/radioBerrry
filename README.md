@@ -7,8 +7,9 @@ Accessories for a [Radioberry](https://github.com/pa3gsb/Radioberry-2.x) HF SDR 
 | Path | Description |
 | --- | --- |
 | [`enclosure/`](enclosure/) | 3D-printable case — Pi ports, preamp ANT access, 8.4 V feed, 50 mm exhaust fan |
+| [`preamp-psu/`](preamp-psu/) | KiCad PCB — 13.8 V → remote 5.0–8.5 V preamp supply (ESP32 + USB-C, PCBWay) |
 
-More accessories (mountable brackets, power-distribution PCBs, etc.) will land here as they are designed.
+More accessories (mountable brackets, etc.) will land here as they are designed.
 
 ## License
 

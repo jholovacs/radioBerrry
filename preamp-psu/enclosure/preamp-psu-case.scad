@@ -1,7 +1,7 @@
 // =============================================================================
 // preamp-psu enclosure — Holovacs / KJ5SKJ
 // =============================================================================
-// Fits the Rev A 120 × 90 mm PCB (preamp-psu.kicad_pcb).
+// Fits the Rev A 100 × 80 mm PCB (preamp-psu.kicad_pcb).
 //
 // Axes (component side up, matches KiCad board coords):
 //   X: USB-C edge  →  opposite long edge
@@ -37,8 +37,8 @@ margin_front = 16.0; // Powerpole housing + leads to J1
 margin_rear = 8.0;   // antenna keepout end — vented, clear of lid boss
 
 /* [PCB] */
-pcb_w = 120.0;
-pcb_d = 90.0;
+pcb_w = 100.0;
+pcb_d = 80.0;
 pcb_t = 1.6;
 standoff_h = 6.0;
 // Internal air above PCB top (C1/C8 ~10.5 mm + slack)
@@ -46,23 +46,23 @@ board_clear_z = 16.0;
 
 /* [Mounting holes — board local coords] */
 pcb_holes = [
-    [4.0,   4.0],
-    [116.0, 4.0],
-    [4.0,   86.0],
-    [116.0, 86.0]
+    [4.0,  4.0],
+    [96.0, 4.0],
+    [4.0,  76.0],
+    [96.0, 76.0]
 ];
 standoff_od = 7.2;
 standoff_id = 3.2; // M3 clearance through (use M3×8–10 into heatset or nut)
 
-/* [USB-C — left wall, board J2 at (4, 20)] */
-usb_cy = 20.0;          // board Y of connector centre
+/* [USB-C — left wall, board J2 at (4, 18)] */
+usb_cy = 18.0;          // board Y of connector centre
 usb_z_above_pcb = 0.5;  // mid-mount straddles PCB
 usb_cut_w = 10.0;       // along Y
 usb_cut_h = 5.0;        // Z height of shell opening
 
 /* [Powerpole pair — front wall, near J1] */
 // Vertical red/black stack (Anderson PP15/30/45 same housing OD).
-pp_cx = 18.0;           // board X of cutout centre (near J1 pads)
+pp_cx = 12.0;           // board X of cutout centre (near J1 pads)
 pp_z_above_pcb = 8.0;   // centre of stacked pair above PCB
 pp_cut_w = 9.0;         // single housing width + clearance
 pp_cut_h = 17.5;        // two housings stacked
@@ -70,7 +70,7 @@ pp_recess = 1.2;        // outer face recess for printed retainer clip
 pp_clip_screw_d = 3.2;
 
 /* [Barrel VOUT — right wall, near J3] */
-barrel_cy = 68.0;       // board Y ≈ J3
+barrel_cy = 60.0;       // board Y ≈ J3
 barrel_z_above_pcb = 6.0;
 barrel_d = 8.2;         // 5.5×2.1 panel jack major Ø
 
@@ -201,12 +201,12 @@ module barrel_cutout() {
 
 module intake_vents() {
     // Front flanks around Powerpole
-    translate([pcb_ox + 50, outer_y - wall / 2, floor_t + 9])
+    translate([pcb_ox + 42, outer_y - wall / 2, floor_t + 9])
         rotate([90, 0, 0])
-            slot_vent(28, 10, bars = 4);
-    translate([pcb_ox + 95, outer_y - wall / 2, floor_t + 9])
+            slot_vent(24, 10, bars = 4);
+    translate([pcb_ox + 78, outer_y - wall / 2, floor_t + 9])
         rotate([90, 0, 0])
-            slot_vent(18, 10, bars = 3);
+            slot_vent(16, 10, bars = 3);
     // Right wall below barrel
     translate([outer_x - wall / 2, pcb_oy + 30, floor_t + 10])
         rotate([90, 0, 90])

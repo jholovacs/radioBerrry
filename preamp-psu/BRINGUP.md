@@ -6,7 +6,7 @@ Holovacs / **KJ5SKJ**. Board source of truth: `preamp-psu.kicad_pcb` + `scripts/
 
 | Parameter | Value |
 | --- | --- |
-| Board | 120 × 90 mm, 2-layer, M3 holes H1–H4 |
+| Board | 100 × 80 mm, 2-layer, M3 holes H1–H4 at (4,4)/(96,4)/(4,76)/(96,76) |
 | **VIN** (J1) | **13.8 V typ**, acceptable **9–28 VDC** (shack supply / Powerpole) |
 | **VOUT** (J3) | Hardware span about **1.2–12 VDC** @ ≥ **1.5 A**; firmware should clamp **5.0–8.0 V** for AURSINC/Radioberry preamp |
 | +5 V rail | XL1509-5.0 from VIN |
@@ -47,7 +47,7 @@ Enclosure Powerpole / barrel pigtails land on J1 / J3 the same way.
 | --- | --- | --- |
 | TP1 | VIN | After input protection |
 | TP2 | +5 V | XL1509 output |
-| TP3 | +3.3 V | Near pour / AMS1117 (not on south TP row) |
+| TP3 | +3.3 V | South TP row (silk **3V3**) |
 | TP4 | VADJ | LM2596 output (before enable FET) |
 | TP5 | FB | Feedback / DAC inject node |
 | TP6 | VOUT | After enable + ferrite |

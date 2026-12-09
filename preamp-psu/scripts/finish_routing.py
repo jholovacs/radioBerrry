@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sys
 
 import pcbnew
 
 ROOT = Path(__file__).resolve().parents[1]
 BOARD_PATH = ROOT / "preamp-psu.kicad_pcb"
-BOARD_W, BOARD_H = 120.0, 90.0
+BOARD_W, BOARD_H = 100.0, 80.0
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_finished_board import HIDE_SILK_REFS, REF_SILK, attach_j2_usb_model  # noqa: E402
 
 
 def mm(v: float) -> int:
@@ -96,45 +100,31 @@ def main():
             board, gnd, layer, 1.0, 1.0, BOARD_W - 1.0, BOARD_H - 1.0, priority=0, clearance=0.25
         )
 
-    # +3V3 pour stays clear of U7 body (y<40 east) and TP/VADJ south row.
-    # Covers ESP/regulator/C5/C6/DAC island.
+    # +3V3 pour for 100×80: ESP / regulator / C5-C6; corridor under sense toward DAC.
+    # Keep clear of U7 package (stitch with thin tracks).
     poly = [
-        (20, 8),
-        (66, 8),
-        (66, 40),
-        (97, 40),
-        (97, 58),
-        (62, 58),
-        (62, 52),
-        (20, 52),
+        (18, 7),
+        (72, 7),
+        (72, 32),
+        (94, 32),
+        (94, 50),
+        (68, 50),
+        (68, 46),
+        (18, 46),
     ]
     add_poly_zone(board, v33, pcbnew.F_Cu, poly, priority=1, clearance=0.35)
 
-    # C5/C6 are inside expanded pour; U2 tab at x≈59 is inside. No pad-column bonds.
-
-    # U7.5 / C12: thin tracks into pour corridor (zone intentionally excludes package)
+    # U7.5 / C12: stay east/north of sense nets (no fan-out across VSENSE)
     u7 = pad_xy(fps, "U7", "5")
     c12 = pad_xy(fps, "C12", "1")
     if u7:
-        add_track(board, pt(u7[0], u7[1]), pt(u7[0], 41.5), 0.25, pcbnew.F_Cu, v33)
+        add_track(board, pt(u7[0], u7[1]), pt(u7[0] + 2.0, u7[1]), 0.25, pcbnew.F_Cu, v33)
+        add_track(board, pt(u7[0] + 2.0, u7[1]), pt(u7[0] + 2.0, 33.0), 0.25, pcbnew.F_Cu, v33)
     if c12:
-        # Leave pad-2 GND; jog north then east of U7 into pour corridor
-        add_track(board, pt(c12[0], c12[1]), pt(c12[0], 29.5), 0.25, pcbnew.F_Cu, v33)
-        add_track(board, pt(c12[0], 29.5), pt(96.8, 29.5), 0.25, pcbnew.F_Cu, v33)
-        add_track(board, pt(96.8, 29.5), pt(96.8, 41.5), 0.25, pcbnew.F_Cu, v33)
+        add_track(board, pt(c12[0], c12[1]), pt(c12[0], 33.0), 0.25, pcbnew.F_Cu, v33)
 
-    # TP3 lives inside the +3V3 pour (moved off the crowded TP row).
-    tp3_fp = fps.get("TP3")
-    if tp3_fp:
-        tp3_fp.SetPosition(pt(60.0, 55.0))
-        ref = tp3_fp.Reference()
-        ref.SetPosition(pt(60.0, 58.5))
-        try:
-            ref.SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T))
-        except Exception:
-            pass
+    # TP3 is on the south TP row; FreeRouter connects it to +3V3.
 
-    # Widen only longer power runs — short fanouts stay narrow to avoid shorts
     power = {"+5V", "VIN", "VIN_RAW", "VIN_F", "VADJ", "VOUT", "SW5", "SWADJ", "VOUT_PRE", "+3V3"}
     widened = 0
     for tr in board.GetTracks():
@@ -149,48 +139,77 @@ def main():
             widened += 1
     print("widened", widened)
 
+    # Re-apply curated silk so legend/ref collisions stay fixed after SES import.
+    legend_pos = {
+        "VIN+": (5.5, 64.5, 0, 0.8),
+        "VOUT+": (93.5, 54.0, 0, 0.8),
+        "13.8V typ": (40.0, 61.5, 0, 0.8),
+        "VIN": (6.0, 62.0, 0, 1.0),
+        "VOUT": (96.5, 52.0, 90, 0.95),
+        "USB-C": (12.0, 5.5, 0, 0.9),
+        "Holovacs": (28.0, 76.6, 0, 1.0),
+        "KJ5SKJ": (52.0, 76.6, 0, 1.0),
+        "9-28V": (2.8, 70.0, 90, 0.8),
+        "1.2-12V": (97.5, 64.0, 90, 0.8),
+        "github.com/jholovacs/radioBerry": (8.0, 78.5, 0, 0.55),
+    }
+    gnd_placed = 0
+    tp_labels = {"VIN", "5V", "3V3", "VADJ", "FB", "VOUT"}
     for d in board.GetDrawings():
         if d.GetClass() != "PCB_TEXT" or d.GetLayer() != pcbnew.F_SilkS:
             continue
-        if pcbnew.ToMM(d.GetTextHeight()) < 0.8:
-            d.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
-        if d.GetText().startswith("TP:"):
-            d.SetPosition(pt(88.0, 86.0))
-        if d.GetText() == "13.8V typ":
-            d.SetPosition(pt(24.0, 73.0))
-        # Keep polarity silk on the correct terminal pads (never slide GND under +)
         t = d.GetText()
-        x = pcbnew.ToMM(d.GetPosition().x)
-        if t in ("+", "VIN+", "VOUT+"):
-            if x < 40 or t == "VIN+":
-                d.SetText("VIN+")
-                d.SetPosition(pt(9.5, 75.0))
-                d.SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
-            elif x > 80 or t == "VOUT+":
-                d.SetText("VOUT+")
-                d.SetPosition(pt(99.5, 63.0))
-                d.SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
+        size_h = pcbnew.ToMM(d.GetTextHeight())
+        # Small south-row TP names (before big VIN/VOUT legends share those strings)
+        if t in tp_labels and size_h <= 0.75:
+            x = pcbnew.ToMM(d.GetPosition().x)
+            d.SetPosition(pt(x, 74.8))
+            d.SetTextSize(pcbnew.VECTOR2I(mm(0.65), mm(0.65)))
+            d.SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T))
+        elif t in legend_pos:
+            x, y, ang, size = legend_pos[t]
+            d.SetPosition(pt(x, y))
+            d.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+            d.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
         elif t == "GND":
-            if x < 40:
-                d.SetPosition(pt(20.5, 85.5))
-            elif 80 < x < 100:
-                d.SetPosition(pt(87.5, 73.5))
+            # First GND = VIN side, second = VOUT side (order from build script).
+            if gnd_placed == 0:
+                d.SetPosition(pt(16.5, 76.5))
+            else:
+                d.SetPosition(pt(80.0, 66.5))
+            d.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+            d.SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T))
+            gnd_placed += 1
+
     for fp in board.GetFootprints():
         ref = fp.Reference()
-        if ref.IsVisible() and pcbnew.ToMM(ref.GetTextHeight()) < 0.8:
+        rname = fp.GetReference()
+        ref.SetLayer(pcbnew.F_SilkS)
+        if rname.startswith("H") or rname in HIDE_SILK_REFS:
+            ref.SetVisible(False)
+            continue
+        ref.SetVisible(True)
+        if rname in REF_SILK:
+            x, y, ang, size = REF_SILK[rname]
+            ref.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+            ref.SetTextThickness(mm(0.12 if size < 1.0 else 0.14))
+            ref.SetPosition(pt(x, y))
+            ref.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
+        elif ref.IsVisible() and pcbnew.ToMM(ref.GetTextHeight()) < 0.8:
             ref.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
-        if fp.GetReference() == "Q2":
-            ref.SetPosition(pt(34.0, 24.0))
-        if fp.GetReference() == "U6":
-            ref.SetPosition(pt(24.0, 14.0))
 
-    # A few GND layer stitches so F/B pours are not reported as islands
-    for x, y in ((30, 70), (50, 70), (70, 20), (100, 70), (15, 55), (40, 55), (85, 25), (55, 85)):
-        add_via(board, x, y, gnd)
+    for x, y in ((20, 62), (40, 62), (60, 18), (90, 62), (15, 42), (45, 42), (78, 22), (55, 68)):
+        if 2 < x < BOARD_W - 2 and 2 < y < BOARD_H - 2:
+            add_via(board, x, y, gnd)
 
     ds = board.GetDesignSettings()
     ds.m_SilkClearance = mm(0.15)
-    ds.m_MinSilkTextHeight = mm(0.8)
+    ds.m_MinSilkTextHeight = mm(0.7)
+
+    for fp in board.GetFootprints():
+        if fp.GetReference() == "J2":
+            attach_j2_usb_model(fp)
+            break
 
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())

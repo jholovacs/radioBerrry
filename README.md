@@ -1,4 +1,4 @@
-# radioBerrry
+# radioBerry
 
 Accessories for a [Radioberry](https://github.com/pa3gsb/Radioberry-2.x) HF SDR stack on a Raspberry Pi 4B (HAT + preamp / PA board).
 

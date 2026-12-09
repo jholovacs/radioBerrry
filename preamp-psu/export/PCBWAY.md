@@ -2,7 +2,7 @@
 
 ## Board
 
-- Size: **120 × 90 mm**
+- Size: **100 × 80 mm**
 - Layers: 2
 - Thickness: 1.6 mm
 - Surface finish: ENIG (recommended for USB-C + fine-pitch QFN/ESP32)
@@ -31,7 +31,7 @@ kicad-cli pcb drc -o preamp-psu/export/drc.rpt --format report --severity-error 
 2. **J2 A8/B8** are intentional no-connects (`NC_A8` / `NC_B8`) — do not short.
 3. Remaining DRC `unconnected_items` that cite Zone @ (1,1) are GND pour island / F↔B rats — critical nets are gated by `verify_board.py` (PASS).
 4. Some Power-class segments near fine-pitch pads remain &lt; 0.8 mm for fan-out — bulk VIN/VOUT/+5V runs are widened where length ≥ 3 mm.
-5. **TP3 (+3V3)** is placed at **(60, 55)** inside the +3V3 pour (not on the south TP row) so it does not fight VADJ/FB routing.
+5. **TP1–TP6** sit on the south edge at 4 mm pitch (VIN / 5V / 3V3 / VADJ / FB / VOUT).
 
 ## Confidence gates (frozen Rev A)
 

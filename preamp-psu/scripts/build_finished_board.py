@@ -18,85 +18,98 @@ BOARD_PATH = ROOT / "preamp-psu.kicad_pcb"
 FP = Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints")
 EXPORT = ROOT / "export"
 
-BOARD_W, BOARD_H = 120.0, 90.0
+BOARD_W, BOARD_H = 100.0, 80.0
+USB_STEP_REL = "${KIPRJMOD}/3dmodels/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
 
+
+def attach_j2_usb_model(fp: pcbnew.FOOTPRINT) -> bool:
+    """Point J2 at the project AP214 STEP (stock KiCad 10 has no HRO model)."""
+    usb_step = ROOT / "3dmodels" / "USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+    if not usb_step.is_file():
+        return False
+    fp.Models().clear()
+    m = pcbnew.FP_3DMODEL()
+    m.m_Filename = USB_STEP_REL
+    m.m_Show = True
+    m.m_Scale.x = m.m_Scale.y = m.m_Scale.z = 1.0
+    fp.Add3DModel(m)
+    return True
+
+
+# Compact 100×80 layout (bands: USB/ESP → bucks → ADJ/sense → VIN/TP)
 # ref -> (lib, footprint, x, y, rot)
 PLACEMENT = [
     # --- Top-left: USB + UART ---
-    # USB: library cable face is -Y → rot -90 points opening off left edge
-    ("J2", "Connector_USB", "USB_C_Receptacle_HRO_TYPE-C-31-M-12", 4.0, 20, -90),
-    ("R4", "Resistor_SMD", "R_0402_1005Metric", 16, 8, 0),
-    ("R5", "Resistor_SMD", "R_0402_1005Metric", 20, 8, 0),
-    ("D5", "Diode_SMD", "D_SOD-123", 14, 32, 90),
-    ("U6", "Package_DFN_QFN", "QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm", 24, 20, 0),
-    ("Q1", "Package_TO_SOT_SMD", "SOT-23", 30, 14, 0),
-    ("Q2", "Package_TO_SOT_SMD", "SOT-23", 30, 22, 0),
-    ("R6", "Resistor_SMD", "R_0402_1005Metric", 35, 14, 0),
-    ("R7", "Resistor_SMD", "R_0402_1005Metric", 35, 22, 0),
-    ("SW1", "Button_Switch_SMD", "SW_SPST_B3U-1000P", 30, 30, 0),
-    ("SW2", "Button_Switch_SMD", "SW_SPST_B3U-1000P", 36, 30, 0),
-    ("R8", "Resistor_SMD", "R_0402_1005Metric", 30, 35, 0),
-    ("R9", "Resistor_SMD", "R_0402_1005Metric", 36, 35, 0),
+    ("J2", "Connector_USB", "USB_C_Receptacle_HRO_TYPE-C-31-M-12", 4.0, 18, -90),
+    ("R4", "Resistor_SMD", "R_0402_1005Metric", 14, 7, 0),
+    ("R5", "Resistor_SMD", "R_0402_1005Metric", 18, 7, 0),
+    ("D5", "Diode_SMD", "D_SOD-123", 12, 28, 90),
+    ("U6", "Package_DFN_QFN", "QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm", 22, 18, 0),
+    ("Q1", "Package_TO_SOT_SMD", "SOT-23", 28, 12, 0),
+    ("Q2", "Package_TO_SOT_SMD", "SOT-23", 28, 20, 0),
+    ("R6", "Resistor_SMD", "R_0402_1005Metric", 33, 12, 0),
+    ("R7", "Resistor_SMD", "R_0402_1005Metric", 33, 20, 0),
+    ("SW1", "Button_Switch_SMD", "SW_SPST_B3U-1000P", 28, 27, 0),
+    ("SW2", "Button_Switch_SMD", "SW_SPST_B3U-1000P", 34, 27, 0),
+    ("R8", "Resistor_SMD", "R_0402_1005Metric", 28, 32, 0),
+    ("R9", "Resistor_SMD", "R_0402_1005Metric", 34, 32, 0),
     # --- Top-center: ESP32 (antenna toward top) ---
-    ("U5", "RF_Module", "ESP32-WROOM-32E", 55, 12, 0),
-    ("C10", "Capacitor_SMD", "C_0805_2012Metric", 44, 36, 0),
-    ("C11", "Capacitor_SMD", "C_0402_1005Metric", 48, 36, 0),
-    ("R10", "Resistor_SMD", "R_0402_1005Metric", 44, 40, 0),
-    ("R11", "Resistor_SMD", "R_0402_1005Metric", 48, 40, 0),
-    ("R12", "Resistor_SMD", "R_0402_1005Metric", 52, 40, 0),
-    ("D4", "LED_SMD", "LED_0805_2012Metric", 56, 40, 0),
-    # --- Mid-left: 5V buck + 3V3 ---
-    ("C3", "Capacitor_SMD", "C_1206_3216Metric", 6, 48, 0),
-    ("U1", "Package_SO", "SOIC-8_3.9x4.9mm_P1.27mm", 20, 48, 0),
-    ("D2", "Diode_SMD", "D_SMA", 28, 44, 0),
-    ("L1", "Inductor_SMD", "L_6.3x6.3_H3", 36, 48, 0),
-    ("C4", "Capacitor_SMD", "C_1206_3216Metric", 46, 48, 0),
-    ("U2", "Package_TO_SOT_SMD", "SOT-223-3_TabPin2", 56, 48, 0),
-    ("C5", "Capacitor_SMD", "C_0805_2012Metric", 64, 46, 0),
-    ("C6", "Capacitor_SMD", "C_0805_2012Metric", 64, 50, 0),
-    # --- Mid: ADJ buck (C7 clear of U3 courtyard) ---
-    ("C7", "Capacitor_SMD", "C_1206_3216Metric", 8, 62, 0),
-    ("U3", "Package_TO_SOT_SMD", "TO-263-5_TabPin3", 28, 62, 0),
-    ("D3", "Diode_SMD", "D_SMC", 40, 58, 0),
-    ("L2", "Inductor_SMD", "L_12x12mm_H6mm", 52, 62, 0),
-    ("C8", "Capacitor_SMD", "CP_Elec_8x10.5", 68, 64, 0),
-    ("R1", "Resistor_SMD", "R_0805_2012Metric", 72, 54, 90),
-    ("R2", "Resistor_SMD", "R_0805_2012Metric", 76, 54, 90),
-    ("R3", "Resistor_SMD", "R_0805_2012Metric", 80, 54, 90),
-    ("U4", "Package_TO_SOT_SMD", "SOT-23-6", 86, 54, 0),
-    ("C9", "Capacitor_SMD", "C_0805_2012Metric", 92, 54, 0),
-    # --- Sense / enable / out (mid-right) ---
-    ("R13", "Resistor_SMD", "R_2512_6332Metric", 78, 36, 0),
-    ("U7", "Package_SO", "SOIC-8_3.9x4.9mm_P1.27mm", 88, 36, 0),
-    ("C12", "Capacitor_SMD", "C_0402_1005Metric", 94, 32, 0),
-    ("Q3", "Package_TO_SOT_SMD", "SOT-23", 78, 44, 0),
-    ("Q4", "Package_TO_SOT_SMD", "SOT-23", 84, 44, 0),
-    ("R14", "Resistor_SMD", "R_0402_1005Metric", 78, 48, 0),
-    ("R15", "Resistor_SMD", "R_0402_1005Metric", 84, 48, 0),
-    ("FB1", "Inductor_SMD", "L_0805_2012Metric", 90, 48, 0),
-    ("C13", "Capacitor_SMD", "C_0805_2012Metric", 94, 48, 0),
-    ("C14", "Capacitor_SMD", "C_0805_2012Metric", 98, 48, 0),
-    # VOUT terminal
-    ("J3", "TerminalBlock", "TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm", 96, 68, 180),
-    # --- Bottom-left: input ---
-    ("J1", "TerminalBlock", "TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm", 12, 80, 0),
-    ("F1", "Fuse", "Fuse_1206_3216Metric", 24, 78, 0),
-    ("D1", "Diode_SMD", "D_SMA", 34, 78, 0),
-    ("C1", "Capacitor_SMD", "CP_Elec_8x10.5", 46, 80, 0),
-    ("C2", "Capacitor_SMD", "C_0805_2012Metric", 56, 78, 0),
-    # Test points
-    ("TP1", "TestPoint", "TestPoint_Pad_D1.5mm", 64, 82, 0),
-    ("TP2", "TestPoint", "TestPoint_Pad_D1.5mm", 68, 82, 0),
-    # Inside +3V3 pour (not the crowded TP row — VADJ/FB own that corridor)
-    ("TP3", "TestPoint", "TestPoint_Pad_D1.5mm", 60, 55, 0),
-    ("TP4", "TestPoint", "TestPoint_Pad_D1.5mm", 76, 82, 0),
-    ("TP5", "TestPoint", "TestPoint_Pad_D1.5mm", 80, 82, 0),
-    ("TP6", "TestPoint", "TestPoint_Pad_D1.5mm", 84, 82, 0),
-    # Mounting
+    ("U5", "RF_Module", "ESP32-WROOM-32E", 58, 11, 0),
+    ("C10", "Capacitor_SMD", "C_0805_2012Metric", 42, 30, 0),
+    ("C11", "Capacitor_SMD", "C_0402_1005Metric", 46, 30, 0),
+    ("R10", "Resistor_SMD", "R_0402_1005Metric", 42, 34, 0),
+    ("R11", "Resistor_SMD", "R_0402_1005Metric", 46, 34, 0),
+    ("R12", "Resistor_SMD", "R_0402_1005Metric", 50, 34, 0),
+    ("D4", "LED_SMD", "LED_0805_2012Metric", 54, 34, 0),
+    # --- Mid: 5V buck + 3V3 ---
+    ("C3", "Capacitor_SMD", "C_1206_3216Metric", 8, 40, 0),
+    ("U1", "Package_SO", "SOIC-8_3.9x4.9mm_P1.27mm", 20, 40, 0),
+    ("D2", "Diode_SMD", "D_SMA", 28, 36, 0),
+    ("L1", "Inductor_SMD", "L_6.3x6.3_H3", 36, 40, 0),
+    ("C4", "Capacitor_SMD", "C_1206_3216Metric", 46, 40, 0),
+    ("U2", "Package_TO_SOT_SMD", "SOT-223-3_TabPin2", 56, 40, 0),
+    ("C5", "Capacitor_SMD", "C_0805_2012Metric", 66, 38, 0),
+    ("C6", "Capacitor_SMD", "C_0805_2012Metric", 66, 42, 0),
+    # --- ADJ buck + DAC (C7 clear of U3) ---
+    ("C7", "Capacitor_SMD", "C_1206_3216Metric", 8, 52, 0),
+    ("U3", "Package_TO_SOT_SMD", "TO-263-5_TabPin3", 26, 54, 0),
+    ("D3", "Diode_SMD", "D_SMC", 38, 50, 0),
+    ("L2", "Inductor_SMD", "L_12x12mm_H6mm", 50, 54, 0),
+    ("C8", "Capacitor_SMD", "CP_Elec_8x10.5", 64, 56, 0),
+    ("R1", "Resistor_SMD", "R_0805_2012Metric", 72, 48, 90),
+    ("R2", "Resistor_SMD", "R_0805_2012Metric", 76, 48, 90),
+    ("R3", "Resistor_SMD", "R_0805_2012Metric", 80, 48, 90),
+    ("U4", "Package_TO_SOT_SMD", "SOT-23-6", 86, 48, 0),
+    ("C9", "Capacitor_SMD", "C_0805_2012Metric", 92, 48, 0),
+    # --- Sense / enable / out ---
+    ("R13", "Resistor_SMD", "R_2512_6332Metric", 72, 34, 0),
+    ("U7", "Package_SO", "SOIC-8_3.9x4.9mm_P1.27mm", 82, 34, 0),
+    ("C12", "Capacitor_SMD", "C_0402_1005Metric", 90, 30, 0),
+    ("Q3", "Package_TO_SOT_SMD", "SOT-23", 72, 40, 0),
+    ("Q4", "Package_TO_SOT_SMD", "SOT-23", 78, 40, 0),
+    ("R14", "Resistor_SMD", "R_0402_1005Metric", 72, 44, 0),
+    ("R15", "Resistor_SMD", "R_0402_1005Metric", 78, 44, 0),
+    ("FB1", "Inductor_SMD", "L_0805_2012Metric", 84, 42, 0),
+    ("C13", "Capacitor_SMD", "C_0805_2012Metric", 88, 42, 0),
+    ("C14", "Capacitor_SMD", "C_0805_2012Metric", 92, 42, 0),
+    ("J3", "TerminalBlock", "TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm", 88, 60, 180),
+    # --- Bottom: VIN + TPs ---
+    ("J1", "TerminalBlock", "TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm", 12, 70, 0),
+    ("F1", "Fuse", "Fuse_1206_3216Metric", 24, 68, 0),
+    ("D1", "Diode_SMD", "D_SMA", 34, 68, 0),
+    ("C1", "Capacitor_SMD", "CP_Elec_8x10.5", 46, 70, 0),
+    ("C2", "Capacitor_SMD", "C_0805_2012Metric", 56, 68, 0),
+    ("TP1", "TestPoint", "TestPoint_Pad_D1.5mm", 62, 72, 0),
+    ("TP2", "TestPoint", "TestPoint_Pad_D1.5mm", 66, 72, 0),
+    ("TP3", "TestPoint", "TestPoint_Pad_D1.5mm", 70, 72, 0),
+    ("TP4", "TestPoint", "TestPoint_Pad_D1.5mm", 74, 72, 0),
+    ("TP5", "TestPoint", "TestPoint_Pad_D1.5mm", 78, 72, 0),
+    ("TP6", "TestPoint", "TestPoint_Pad_D1.5mm", 82, 72, 0),
+    # Mounting (4 mm inset)
     ("H1", "MountingHole", "MountingHole_3.2mm_M3", 4, 4, 0),
-    ("H2", "MountingHole", "MountingHole_3.2mm_M3", 116, 4, 0),
-    ("H3", "MountingHole", "MountingHole_3.2mm_M3", 4, 86, 0),
-    ("H4", "MountingHole", "MountingHole_3.2mm_M3", 116, 86, 0),
+    ("H2", "MountingHole", "MountingHole_3.2mm_M3", 96, 4, 0),
+    ("H3", "MountingHole", "MountingHole_3.2mm_M3", 4, 76, 0),
+    ("H4", "MountingHole", "MountingHole_3.2mm_M3", 96, 76, 0),
 ]
 
 
@@ -217,77 +230,48 @@ def add_silk_text(board, text: str, x: float, y: float, size=1.2, bold=False, an
     return t
 
 
-# Curated ref placements: (x, y, angle_deg, size). Mix H/V to avoid crowding.
+# Dense / courtyard-tight: Fab only (edge legends + TP net names carry meaning).
+HIDE_SILK_REFS = {
+    "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R14", "R15",
+    "R1", "R2", "R3",
+    "C2", "C3", "C4", "C5", "C6", "C7", "C9", "C10", "C11", "C12", "C13", "C14",
+    "Q1", "Q2", "D2", "D4", "FB1",
+    "TP1", "TP2", "TP3", "TP4", "TP5", "TP6",
+    "J1", "J3",  # polarity legends instead of ref on terminal body
+}
+
+# Curated ref placements: (x, y, angle_deg, size) for 100×80.
 REF_SILK = {
-    "J2": (7.5, 26.5, 90, 1.05),
-    "U6": (30.5, 20.0, 90, 1.05),
-    "D5": (16.5, 32.0, 90, 0.9),
-    "R4": (16.0, 5.5, 0, 0.8),
-    "R5": (20.0, 5.5, 0, 0.8),
-    "Q1": (26.0, 14.0, 90, 0.9),
-    "Q2": (26.0, 22.0, 90, 0.9),
-    "R6": (38.5, 14.0, 90, 0.8),
-    "R7": (38.5, 22.0, 90, 0.8),
-    "SW1": (24.5, 30.0, 90, 0.85),
-    "SW2": (39.0, 26.8, 0, 0.85),
-    "R8": (24.5, 35.0, 90, 0.8),
-    "R9": (33.0, 37.8, 0, 0.8),
-    "U5": (80.5, 12.0, 90, 1.1),
-    "C10": (40.5, 36.0, 90, 0.8),
-    "C11": (48.0, 33.0, 0, 0.8),
-    "R10": (40.5, 40.0, 90, 0.8),
-    "R11": (48.0, 42.8, 0, 0.8),
-    "R12": (52.0, 42.8, 0, 0.8),
-    "D4": (59.5, 40.0, 90, 0.85),
-    "C3": (2.5, 48.0, 90, 0.8),
-    "U1": (20.0, 42.5, 0, 1.05),
-    "D2": (22.5, 44.0, 90, 0.85),
-    "L1": (36.0, 39.5, 0, 1.0),
-    "C4": (46.0, 51.5, 0, 0.8),
-    "U2": (56.0, 42.0, 0, 1.05),
-    "C5": (67.5, 46.0, 90, 0.8),
-    "C6": (67.5, 50.0, 90, 0.8),
-    "C7": (4.5, 62.0, 90, 0.8),
-    "U3": (28.0, 55.5, 0, 1.05),
-    "D3": (40.0, 52.5, 0, 0.9),
-    "L2": (52.0, 57.5, 0, 1.05),
-    "C8": (74.5, 64.0, 90, 0.85),
-    "R1": (69.0, 54.0, 90, 0.8),
-    "R2": (76.0, 57.8, 0, 0.8),
-    "R3": (83.0, 54.0, 90, 0.8),
-    "U4": (86.0, 58.5, 0, 1.0),
-    "C9": (96.0, 54.0, 90, 0.8),
-    "R13": (78.0, 30.5, 0, 0.8),
-    "U7": (88.0, 30.5, 0, 1.05),
-    "C12": (97.5, 32.0, 90, 0.8),
-    "Q3": (74.0, 44.0, 90, 0.85),
-    "Q4": (87.5, 44.0, 90, 0.85),
-    "R14": (74.0, 48.0, 90, 0.8),
-    "R15": (87.5, 48.0, 90, 0.8),
-    "FB1": (90.0, 51.5, 0, 0.85),
-    "C13": (98.0, 51.5, 0, 0.8),
-    "C14": (102.0, 48.0, 90, 0.8),
-    "J3": (102.5, 68.0, 90, 1.05),
-    "J1": (22.5, 80.0, 90, 1.05),
-    "F1": (24.0, 74.5, 0, 0.9),
-    "D1": (34.0, 74.5, 0, 0.9),
-    "C1": (52.5, 80.0, 90, 0.85),
-    "C2": (59.5, 78.0, 90, 0.8),
-    "TP1": (64.0, 85.5, 90, 0.8),
-    "TP2": (68.0, 85.5, 90, 0.8),
-    "TP3": (60.0, 58.5, 0, 0.8),
-    "TP4": (76.0, 85.5, 90, 0.8),
-    "TP5": (80.0, 85.5, 90, 0.8),
-    "TP6": (84.0, 85.5, 90, 0.8),
+    "J2": (10.0, 26.0, 0, 0.9),
+    "U6": (22.0, 11.0, 0, 0.95),
+    "D5": (15.5, 30.5, 0, 0.85),
+    "SW1": (23.0, 30.5, 0, 0.85),
+    "SW2": (38.5, 24.0, 0, 0.85),
+    "U5": (79.0, 12.0, 90, 1.0),
+    "U1": (20.0, 34.5, 0, 0.95),
+    "L1": (36.0, 34.0, 0, 0.9),
+    "U2": (62.0, 45.5, 0, 0.95),
+    "U3": (18.0, 48.0, 0, 0.95),
+    "D3": (42.5, 45.0, 0, 0.85),
+    "L2": (50.0, 61.5, 0, 0.95),
+    "C8": (72.0, 61.5, 0, 0.85),
+    "U4": (92.0, 44.0, 90, 0.9),
+    "R13": (72.0, 28.5, 0, 0.85),
+    "U7": (82.0, 27.5, 0, 0.95),
+    "Q3": (66.0, 40.0, 90, 0.85),
+    "Q4": (82.5, 40.0, 90, 0.85),
+    "F1": (24.0, 61.5, 0, 0.85),
+    "D1": (34.0, 61.5, 0, 0.85),
+    "C1": (40.0, 76.5, 0, 0.85),
 }
 
 
 def tidy_footprint_silk(fp: pcbnew.FOOTPRINT, board_w: float, board_h: float) -> None:
-    """Place refs with curated H/V orientations; hide Values and hole refs."""
+    """Place refs with curated H/V orientations; hide Values and hole/dense refs."""
     ref = fp.Reference()
     rname = fp.GetReference()
     ref.SetLayer(pcbnew.F_SilkS)
-    if rname.startswith("H"):
+    if rname.startswith("H") or rname in HIDE_SILK_REFS:
         ref.SetVisible(False)
     else:
         ref.SetVisible(True)
@@ -297,12 +281,12 @@ def tidy_footprint_silk(fp: pcbnew.FOOTPRINT, board_w: float, board_h: float) ->
         ref.SetTextThickness(mm(0.12 if size < 1.0 else 0.14))
         ref.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
         ref.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
-    else:
-        size = 1.0
+    elif ref.IsVisible():
+        size = 0.9
         ref.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
-        ref.SetTextThickness(mm(0.14))
+        ref.SetTextThickness(mm(0.12))
         bb = fp.GetBoundingBox(False, False)
-        x = min(max(pcbnew.ToMM(bb.GetRight()) + 1.3, 2.0), board_w - 2.0)
+        x = min(max(pcbnew.ToMM(bb.GetRight()) + 1.0, 2.0), board_w - 2.0)
         y = min(max(pcbnew.ToMM((bb.GetTop() + bb.GetBottom()) / 2), 2.0), board_h - 2.0)
         ref.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
         ref.SetTextAngle(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
@@ -334,41 +318,43 @@ def main() -> None:
         seg.SetWidth(mm(0.1))
         board.Add(seg)
 
-    # ---- Board identity / clear functional silk (inside margins) ----
-    add_silk_text(board, "Holovacs", 40, 87.0, size=1.4, bold=True)
-    add_silk_text(board, "KJ5SKJ", 58, 87.0, size=1.3, bold=True)
-    add_silk_text(board, "radioBerrry preamp-psu Rev A", 30, 3.2, size=1.0)
+    # ---- Board identity / clear functional silk (100×80) ----
+    add_silk_text(board, "Holovacs", 28, 76.6, size=1.0, bold=True)
+    add_silk_text(board, "KJ5SKJ", 52, 76.6, size=1.0, bold=True)
+    add_silk_text(board, "preamp-psu Rev A", 28, 2.8, size=0.95)
+    # Human-readable docs pointer (DESIGN.md / BRINGUP.md in this folder)
+    add_silk_text(board, "github.com/jholovacs/radioBerry", 8.0, 78.5, size=0.55)
 
-    # Power IN — polarity on the correct pads (J1.1=VIN+, J1.2=GND)
-    add_silk_text(board, "VIN", 6.5, 72.5, size=1.15, bold=True)
-    add_silk_text(board, "13.8V typ", 22.0, 73.5, size=0.95, bold=True)
-    add_silk_text(board, "9-28 VDC", 3.8, 80.5, size=0.95, angle=90)
-    add_silk_text(board, "VIN+", 9.5, 75.0, size=0.9, bold=True)  # pad 1
-    add_silk_text(board, "GND", 20.5, 85.5, size=0.95)  # pad 2
+    # Power IN — J1.1=VIN+, J1.2=GND (keep clear of terminal body / F1)
+    add_silk_text(board, "VIN", 6.0, 62.0, size=1.0, bold=True)
+    add_silk_text(board, "13.8V typ", 40.0, 61.5, size=0.8, bold=True)
+    add_silk_text(board, "9-28V", 2.8, 70.0, size=0.8, angle=90)
+    add_silk_text(board, "VIN+", 5.5, 64.5, size=0.8, bold=True)
+    add_silk_text(board, "GND", 16.5, 76.5, size=0.8)
 
-    # Power OUT — voltage range vertical along right edge
-    # Power OUT — J3.1=VOUT+, J3.2=GND (connector rotated 180°)
-    add_silk_text(board, "VOUT adj", 96, 59.5, size=1.1, bold=True)
-    add_silk_text(board, "1.2-12 VDC", 108.5, 68.0, size=1.0, bold=True, angle=90)
-    add_silk_text(board, "VOUT+", 99.5, 63.0, size=0.9, bold=True)  # pad 1
-    add_silk_text(board, "GND", 87.5, 73.5, size=0.95)  # pad 2
+    # Power OUT — J3.1=VOUT+, J3.2=GND (keep clear of U4 / terminal)
+    add_silk_text(board, "VOUT", 96.5, 52.0, size=0.95, bold=True, angle=90)
+    add_silk_text(board, "1.2-12V", 97.5, 64.0, size=0.8, bold=True, angle=90)
+    add_silk_text(board, "VOUT+", 93.5, 54.0, size=0.8, bold=True)
+    add_silk_text(board, "GND", 80.0, 66.5, size=0.8)
 
-    add_silk_text(board, "USB-C", 8.5, 7.0, size=1.05, bold=True)
+    add_silk_text(board, "USB-C", 12.0, 5.5, size=0.9, bold=True)
 
-    # TP legend vertical so it clears TP1–TP6 and board edge
-    add_silk_text(board, "TP: VIN 5V 3V3 VADJ FB VOUT", 92.0, 84.0, size=0.8, angle=90)
+    # Short TP labels south of pad row (clear of brand strip)
+    for label, x in (("VIN", 62), ("5V", 66), ("3V3", 70), ("VADJ", 74), ("FB", 78), ("VOUT", 82)):
+        add_silk_text(board, label, x, 74.8, size=0.65)
 
     note = pcbnew.PCB_TEXT(board)
     note.SetText("ESP32 ANTENNA KEEPOUT")
-    note.SetPosition(pcbnew.VECTOR2I(mm(55), mm(2.5)))
+    note.SetPosition(pcbnew.VECTOR2I(mm(58), mm(2.2)))
     note.SetLayer(pcbnew.Cmts_User)
-    note.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
+    note.SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
     board.Add(note)
 
     keep = pcbnew.PCB_SHAPE(board)
     keep.SetShape(pcbnew.SHAPE_T_RECT)
-    keep.SetStart(pcbnew.VECTOR2I(mm(48), mm(0.5)))
-    keep.SetEnd(pcbnew.VECTOR2I(mm(82), mm(8)))
+    keep.SetStart(pcbnew.VECTOR2I(mm(45), mm(0.4)))
+    keep.SetEnd(pcbnew.VECTOR2I(mm(78), mm(7.5)))
     keep.SetLayer(pcbnew.Cmts_User)
     keep.SetWidth(mm(0.12))
     board.Add(keep)
@@ -418,12 +404,10 @@ def main() -> None:
         board.Add(fp)
         fps[ref] = fp
 
-    # HRO USB-C STEP is missing from stock KiCad 3dmodels — use project copy
-    usb_step = ROOT / "3dmodels" / "USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
-    if usb_step.is_file():
-        for m in fps["J2"].Models():
-            m.m_Filename = "${KIPRJMOD}/3dmodels/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
-            m.m_Show = True
+    # HRO STEP is not in KiCad 10 packages3D. Project file is AP214 (OCC-loadable);
+    # Onshape AP242 exports fail silently in the 3D viewer. clear+Add3DModel required —
+    # mutating Models()[i].m_Filename does not persist.
+    attach_j2_usb_model(fps["J2"])
 
     # --- Pad net assignment ---
     set_pad_net(fps["J1"], "1", nets["VIN_RAW"])

@@ -133,7 +133,7 @@ def main() -> None:
     board.Add(txt)
 
     title = pcbnew.PCB_TEXT(board)
-    title.SetText("radioBerrry preamp-psu")
+    title.SetText("radioBerry preamp-psu")
     title.SetPosition(pcbnew.VECTOR2I(mm(8), mm(58)))
     title.SetLayer(pcbnew.F_SilkS)
     title.SetTextSize(pcbnew.VECTOR2I(mm(1.2), mm(1.2)))

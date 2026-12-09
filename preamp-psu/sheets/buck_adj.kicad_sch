@@ -6,7 +6,7 @@
 
   (title_block
     (title "Buck ADJ + DAC")
-    (company "KJ5SKJ / radioBerrry")
+    (company "KJ5SKJ / radioBerry")
     (comment 1 "Radioberry preamp PSU 13.8V to 5.0-8.5V")
   )
 

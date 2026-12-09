@@ -11,7 +11,7 @@ KiCad **10** project for a PCBWay-assemblable sidecar supply:
 | `preamp-psu.kicad_pro` | Project |
 | `preamp-psu.kicad_sch` | Root hierarchy |
 | `sheets/*.kicad_sch` | Input, 5V/3V3, ADJ+DAC, ESP32+USB, sense/enable |
-| `preamp-psu.kicad_pcb` | 120×90 mm 2-layer board, parts placed |
+| `preamp-psu.kicad_pcb` | 100×80 mm 2-layer board, parts placed |
 | `preamp-psu.kicad_dru` | PCBWay-oriented clearance/track rules |
 | `bom/preamp-psu-bom.csv` | Assembly BOM with MPN hints |
 | `export/` | ERC/DRC reports, netlist, Gerber notes |
@@ -27,6 +27,12 @@ KiCad **10** project for a PCBWay-assemblable sidecar supply:
   MCP4725 (I2C) -> FB inject (R1/R2/R3) on LM2596
   USB-C -> CP2102N -> ESP32 UART (BOOT/EN auto-reset)
 ```
+
+## Understand the hardware
+
+**[DESIGN.md](DESIGN.md)** — every component, net, and how power/control flow through the board (written for a first-time reader).
+
+Bring-up / flash / fault tables: **[BRINGUP.md](BRINGUP.md)**.
 
 ## Human inspection (start here)
 
@@ -102,4 +108,4 @@ See **[BRINGUP.md](BRINGUP.md)** for:
 
 ## Callsign / project
 
-KJ5SKJ — part of [radioBerrry](../README.md) accessories.
+KJ5SKJ — part of [radioBerry](../README.md) accessories.

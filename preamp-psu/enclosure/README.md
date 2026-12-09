@@ -1,6 +1,6 @@
 # preamp-psu enclosure
 
-3D-printable case for the **120 × 90 mm** Rev A board (`../preamp-psu.kicad_pcb`).
+3D-printable case for the **100 × 80 mm** Rev A board (`../preamp-psu.kicad_pcb`).
 
 Source of truth: [`preamp-psu-case.scad`](preamp-psu-case.scad).
 
@@ -10,7 +10,7 @@ Source of truth: [`preamp-psu-case.scad`](preamp-psu-case.scad).
 | --- | --- |
 | ![Base](renders/base.png) | ![Lid](renders/lid.png) |
 
-Printed outer size is about **141 × 119 × 29 mm** (XYZ, including lid).
+Printed outer size is about **121 × 109 × 29 mm** (XYZ, including lid).
 
 ## Layout
 
@@ -18,7 +18,7 @@ Printed outer size is about **141 × 119 × 29 mm** (XYZ, including lid).
            rear (−Y)  ESP32 antenna / keepout
         ┌────────────────────────────────────┐
  USB-C  │                                    │  barrel
- (J2)   │         PCB 120 × 90               │  VOUT
+ (J2)   │         PCB 100 × 80               │  VOUT
  left   │                                    │  (→ J3)
         └────────────────────────────────────┘
            front (+Y)  Powerpole VIN (→ J1)
@@ -71,8 +71,8 @@ openscad -o stl/powerpole_clip.stl -D 'part="powerpole_clip"' preamp-psu-case.sc
 
 ## Fit notes
 
-- Standoffs match board holes **H1–H4** at (4,4), (116,4), (4,86), (116,86) mm.
-- USB-C cutout assumes the HRO mid-mount on the left edge; tweak `usb_cy` / `usb_cut_*` if you change the connector.
+- Standoffs match board holes **H1–H4** at (4,4), (96,4), (4,76), (96,76) mm.
+- USB-C cutout assumes the HRO mid-mount on the left edge (`usb_cy` ≈ 18); tweak `usb_cy` / `usb_cut_*` if you change the connector.
 - Powerpole cutout is a vertical red/black stack; adjust `pp_cx`, `pp_cut_w`, `pp_cut_h` for your retainer.
 - Barrel hole is Ø **8.2 mm** (common 5.5×2.1 panel jack). Confirm your jack’s bushing before printing.
 - Lid hex vents stay denser over the power section; the antenna end of the board is toward the rear wall with lighter plastic and intake slots — keep metal away from the ESP32 keepout.

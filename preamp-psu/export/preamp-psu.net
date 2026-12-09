@@ -10,7 +10,7 @@
 			(tstamps "/")
 			(title_block
 				(title "Radioberry Preamp PSU")
-				(company "KJ5SKJ / radioBerrry")
+				(company "KJ5SKJ / radioBerry")
 				(rev)
 				(date)
 				(source "preamp-psu.kicad_sch")
@@ -58,7 +58,7 @@
 			(tstamps "/e0c6129b-9172-4809-8c08-e6c44a6e1206/")
 			(title_block
 				(title "Input Protect")
-				(company "KJ5SKJ / radioBerrry")
+				(company "KJ5SKJ / radioBerry")
 				(rev)
 				(date)
 				(source "input.kicad_sch")
@@ -106,7 +106,7 @@
 			(tstamps "/1fe06ff4-fd2f-4f9d-8a92-776ddd763307/")
 			(title_block
 				(title "Buck ADJ + DAC")
-				(company "KJ5SKJ / radioBerrry")
+				(company "KJ5SKJ / radioBerry")
 				(rev)
 				(date)
 				(source "buck_adj.kicad_sch")
@@ -154,7 +154,7 @@
 			(tstamps "/1641d8bd-f3b8-4d54-83d9-1fc8bfeaa33a/")
 			(title_block
 				(title "Sense + Enable")
-				(company "KJ5SKJ / radioBerrry")
+				(company "KJ5SKJ / radioBerry")
 				(rev)
 				(date)
 				(source "sense_enable.kicad_sch")
@@ -202,7 +202,7 @@
 			(tstamps "/3dea1ed2-c446-4289-9421-58e22ec61125/")
 			(title_block
 				(title "Buck 5V + 3V3")
-				(company "KJ5SKJ / radioBerrry")
+				(company "KJ5SKJ / radioBerry")
 				(rev)
 				(date)
 				(source "buck_5v.kicad_sch")
@@ -250,7 +250,7 @@
 			(tstamps "/d3bd095a-f4bd-498e-b61a-2ac345eb446f/")
 			(title_block
 				(title "ESP32 + USB-C")
-				(company "KJ5SKJ / radioBerrry")
+				(company "KJ5SKJ / radioBerry")
 				(rev)
 				(date)
 				(source "esp32_usb.kicad_sch")

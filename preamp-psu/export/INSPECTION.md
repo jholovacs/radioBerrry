@@ -28,7 +28,7 @@ Open these first (no KiCad skill required):
 
 ## What this board is
 
-**120 × 90 mm** sidecar PSU (Holovacs / **KJ5SKJ**):
+**100 × 80 mm** sidecar PSU (Holovacs / **KJ5SKJ**):
 
 - **J1** `VIN` — **13.8 V typ**, acceptable **9–28 VDC**
 - **J3** `VOUT adj` — hardware **1.2–12 VDC** (firmware clamp **5–8 V** typical)
@@ -36,7 +36,11 @@ Open these first (no KiCad skill required):
 - **U5** ESP32-WROOM-32E
 - **U1/L1** 5 V · **U2** 3.3 V · **U3/L2/C8** ADJ buck
 - **U4** MCP4725 set · **U7** INA219 monitor · **Q3** enable FET
-- **TP1/TP2/TP4–TP6** on south row; **TP3 (+3V3)** at (60, 55) in the pour
+- **TP1–TP6** south row (VIN / 5V / 3V3 / VADJ / FB / VOUT)
+
+## How it works
+
+Component-by-component nets and roles: **[../DESIGN.md](../DESIGN.md)**.
 
 ## Bring-up / flash / troubleshoot
 

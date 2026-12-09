@@ -1,0 +1,2123 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-09T11:55:39",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "preamp-psu.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "fcc29502-99ed-4ca7-9402-b4056b0e46a9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "4f94bd89-ce7e-46ff-a079-d7926d8ff166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [+3V3] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 7.0
+                    },
+                    "uuid": "459371ac-1dae-4962-a699-0df9aefa02df"
+                },
+                {
+                    "description": "Zone [+3V3] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 7.0
+                    },
+                    "uuid": "459371ac-1dae-4962-a699-0df9aefa02df"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [+3V3] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 7.0
+                    },
+                    "uuid": "459371ac-1dae-4962-a699-0df9aefa02df"
+                },
+                {
+                    "description": "Pad 1 [+3V3] of TP3 on F.Cu",
+                    "pos": {
+                        "x": 70.0,
+                        "y": 72.0
+                    },
+                    "uuid": "6794ed84-59f4-4b30-9207-33c21a521771"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Clearance violation (rule 'PCBWay min clearance' clearance 0.1500 mm; actual 0.1217 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "3fd0cde0-c0d8-44b8-9314-4d5e70c867b4"
+                },
+                {
+                    "description": "Track [+5V] on F.Cu, length 0.7105 mm",
+                    "pos": {
+                        "x": 16.3294,
+                        "y": 42.9093
+                    },
+                    "uuid": "9fb7ae78-ea33-4590-96ea-4161d5468dd0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'PCBWay min clearance' clearance 0.1500 mm; actual 0.0270 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "f36ba4f3-77f8-4a3b-b202-67deedb4e909"
+                },
+                {
+                    "description": "Track [+5V] on F.Cu, length 1.0290 mm",
+                    "pos": {
+                        "x": 15.827,
+                        "y": 42.4069
+                    },
+                    "uuid": "f77d802d-eb4d-40bf-a666-90a8715d0e2a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'PCBWay min clearance' clearance 0.1500 mm; actual 0.1217 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "73214890-3728-4bc7-94fa-07b6b887f677"
+                },
+                {
+                    "description": "Track [+5V] on F.Cu, length 0.7105 mm",
+                    "pos": {
+                        "x": 16.3294,
+                        "y": 42.9093
+                    },
+                    "uuid": "9fb7ae78-ea33-4590-96ea-4161d5468dd0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'PCBWay min clearance' clearance 0.1500 mm; actual 0.1217 mm)",
+            "items": [
+                {
+                    "description": "Track [+5V] on F.Cu, length 0.7105 mm",
+                    "pos": {
+                        "x": 16.3294,
+                        "y": 42.9093
+                    },
+                    "uuid": "9fb7ae78-ea33-4590-96ea-4161d5468dd0"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "f36ba4f3-77f8-4a3b-b202-67deedb4e909"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 55.1,
+                        "y": 12.76
+                    },
+                    "uuid": "f5ac1755-7b57-499e-a6d9-cf76f5e83423"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 55.1,
+                        "y": 14.16
+                    },
+                    "uuid": "9042e704-27ac-43c1-8264-474e98519999"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 55.8,
+                        "y": 12.06
+                    },
+                    "uuid": "2071f274-aef0-4dca-9fb7-36313a5f0e45"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 55.8,
+                        "y": 13.46
+                    },
+                    "uuid": "3a647c44-2ae4-457d-968e-5c5d55f97770"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 55.8,
+                        "y": 14.86
+                    },
+                    "uuid": "403e208f-ba8f-456c-ba69-63951cc1a68e"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 12.76
+                    },
+                    "uuid": "f772190d-9903-4244-8ebb-598d4b15a27f"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 14.16
+                    },
+                    "uuid": "0e275029-e92d-420f-852b-71b18ed6d576"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 57.2,
+                        "y": 12.06
+                    },
+                    "uuid": "7349ed49-b750-43d3-aaba-ad1121a49e6b"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 57.2,
+                        "y": 13.46
+                    },
+                    "uuid": "cfb5c171-b766-4532-a030-39a02a5e8ee6"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 57.2,
+                        "y": 14.86
+                    },
+                    "uuid": "5b08cd80-570a-4c60-8f2f-60e77cbf322e"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 57.9,
+                        "y": 12.76
+                    },
+                    "uuid": "25c03e31-4583-4656-8569-f0460754297d"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 39 [GND] of U5",
+                    "pos": {
+                        "x": 57.9,
+                        "y": 14.16
+                    },
+                    "uuid": "808946cb-ac8b-4c83-91ce-db7961db1935"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2502 mm)",
+            "items": [
+                {
+                    "description": "Track [+5V] on F.Cu, length 0.5535 mm",
+                    "pos": {
+                        "x": 19.55,
+                        "y": 20.0535
+                    },
+                    "uuid": "e225380b-d1d1-4b56-b3d8-bdf3ec224b3b"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.6010 mm)",
+            "items": [
+                {
+                    "description": "Track [VIN] on F.Cu, length 0.3807 mm",
+                    "pos": {
+                        "x": 17.7942,
+                        "y": 38.3642
+                    },
+                    "uuid": "1b37e575-df36-49a0-a369-a2c8c44fa7e4"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.6010 mm)",
+            "items": [
+                {
+                    "description": "Track [VIN] on F.Cu, length 1.7237 mm",
+                    "pos": {
+                        "x": 17.525,
+                        "y": 41.905
+                    },
+                    "uuid": "41ae6a12-24e9-4ba2-830f-5457934968b3"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.7500 mm)",
+            "items": [
+                {
+                    "description": "Track [VIN] on F.Cu, length 0.1942 mm",
+                    "pos": {
+                        "x": 50.9206,
+                        "y": 68.0488
+                    },
+                    "uuid": "5917e9db-edf1-4095-8627-e24b193c4849"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.6010 mm)",
+            "items": [
+                {
+                    "description": "Track [VIN] on F.Cu, length 1.7237 mm",
+                    "pos": {
+                        "x": 19.5179,
+                        "y": 38.3642
+                    },
+                    "uuid": "8a63d82e-89cc-4f73-845e-fd154048cb7c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.7500 mm)",
+            "items": [
+                {
+                    "description": "Track [VIN] on F.Cu, length 1.6755 mm",
+                    "pos": {
+                        "x": 40.6245,
+                        "y": 68.0488
+                    },
+                    "uuid": "8f64c782-9574-409f-be24-485b557ef9a7"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.6010 mm)",
+            "items": [
+                {
+                    "description": "Track [VIN] on F.Cu, length 0.3807 mm",
+                    "pos": {
+                        "x": 19.2487,
+                        "y": 41.905
+                    },
+                    "uuid": "d0961490-46be-432e-87d3-550bd829f7b8"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 84.475,
+                        "y": 35.905
+                    },
+                    "uuid": "33be588d-fb03-4681-9da0-5aa1d26efb08"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 2.9050 mm",
+                    "pos": {
+                        "x": 86.475,
+                        "y": 35.905
+                    },
+                    "uuid": "4d212ca1-5c73-4950-8209-8e52bc0c3ed6"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 2.9050 mm",
+                    "pos": {
+                        "x": 86.475,
+                        "y": 35.905
+                    },
+                    "uuid": "502122ea-707a-4d01-8bb4-2441c64d9e21"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 84.475,
+                        "y": 35.905
+                    },
+                    "uuid": "5947c9bb-f9a4-4268-ad34-e497b3f26644"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 84.475,
+                        "y": 35.905
+                    },
+                    "uuid": "74afe450-316a-4231-8ea7-b35b97cdceb8"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 3.0000 mm",
+                    "pos": {
+                        "x": 89.52,
+                        "y": 30.0
+                    },
+                    "uuid": "a9cabbeb-0ae7-4e1b-a871-a65b27a2ee23"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 3.0000 mm",
+                    "pos": {
+                        "x": 89.52,
+                        "y": 30.0
+                    },
+                    "uuid": "c9e795b8-2f20-4c78-9fb8-b8ba022518d1"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 2.9050 mm",
+                    "pos": {
+                        "x": 86.475,
+                        "y": 35.905
+                    },
+                    "uuid": "d559bc9a-3619-4de8-a0cf-e8c263efc399"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 3.0000 mm",
+                    "pos": {
+                        "x": 89.52,
+                        "y": 30.0
+                    },
+                    "uuid": "eb75364a-aa71-4d6c-bcd1-5981df89cdbf"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.7500 mm)",
+            "items": [
+                {
+                    "description": "Track [VOUT] on B.Cu, length 0.6988 mm",
+                    "pos": {
+                        "x": 91.6153,
+                        "y": 46.3237
+                    },
+                    "uuid": "087012c5-6358-4e84-af64-c8062eb87d5c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (rule 'Power track width' min width 0.8000 mm; actual 0.7500 mm)",
+            "items": [
+                {
+                    "description": "Track [VOUT] on B.Cu, length 0.5356 mm",
+                    "pos": {
+                        "x": 91.6153,
+                        "y": 46.8593
+                    },
+                    "uuid": "34e9e536-100b-4cf0-94bf-aa944fbd85fc"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [SW5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 18.5078,
+                        "y": 36.8479
+                    },
+                    "uuid": "3f3a10bc-fa38-42af-b996-4422cd1118c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "83a31519-d19d-424b-b0f8-f494650e9937"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "a80589d9-11db-4e2c-96b4-14a5149d1b4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "afa04ca4-ca60-4d07-85d0-f4f5744b4f39"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "7363390e-79b6-434b-af04-1ce20e9444d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "a3e63793-ef80-4a7f-962c-83e4bda906f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "e191946f-274d-41a9-a1fe-b771f95f3980"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [SCL] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.6046,
+                        "y": 35.2995
+                    },
+                    "uuid": "52cfbc89-cb6a-4b40-aed1-10fdb4438d6c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [VADJ] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 81.538,
+                        "y": 31.5514
+                    },
+                    "uuid": "c8546b27-c30a-4274-9eb5-441ccba76040"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [FB] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 21.6424,
+                        "y": 55.5618
+                    },
+                    "uuid": "4659fa68-4d38-4df2-b1e0-11d9cfce3a00"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [FB] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 75.0897,
+                        "y": 52.1902
+                    },
+                    "uuid": "ecb7dba4-c876-40ed-ab21-e42e6f41698e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Silkscreen clipped by board edge (board setup constraints silk clearance 0.1500 mm; actual 0.0400 mm)",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 80.0
+                    },
+                    "uuid": "e18b55a0-06c3-401a-9744-85952beca2d0"
+                },
+                {
+                    "description": "Segment of J2 on F.Silkscreen",
+                    "pos": {
+                        "x": 0.1,
+                        "y": 13.3
+                    },
+                    "uuid": "540d1ddc-6dac-4b34-bb36-bfc448383f4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge (board setup constraints silk clearance 0.1500 mm; actual 0.0400 mm)",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 80.0
+                    },
+                    "uuid": "e18b55a0-06c3-401a-9744-85952beca2d0"
+                },
+                {
+                    "description": "Segment of J2 on F.Silkscreen",
+                    "pos": {
+                        "x": 2.0,
+                        "y": 13.3
+                    },
+                    "uuid": "5fdb6ffc-5659-45a0-b613-7c2e20d6211b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge (board setup constraints silk clearance 0.1500 mm; actual 0.0400 mm)",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 80.0
+                    },
+                    "uuid": "e18b55a0-06c3-401a-9744-85952beca2d0"
+                },
+                {
+                    "description": "Segment of J2 on F.Silkscreen",
+                    "pos": {
+                        "x": 2.0,
+                        "y": 22.7
+                    },
+                    "uuid": "e205921d-ba9e-40a1-b688-08c5197a45a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 62.0
+                    },
+                    "uuid": "1350f3f0-ae66-4412-872c-ad252ac64ad2"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 62.0
+                    },
+                    "uuid": "aeedfe48-ab08-4884-bbc4-d6a428541819"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 62.0
+                    },
+                    "uuid": "1350f3f0-ae66-4412-872c-ad252ac64ad2"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 62.0
+                    },
+                    "uuid": "25bf63fb-7fd4-4a33-976e-39b832591d5e"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 62.0
+                    },
+                    "uuid": "192f137b-0a25-4771-9a5b-43aa2ea1cb1a"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 62.0
+                    },
+                    "uuid": "4d0d0a6c-ff67-49f4-b147-8a47d65168a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 62.0
+                    },
+                    "uuid": "192f137b-0a25-4771-9a5b-43aa2ea1cb1a"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 62.0
+                    },
+                    "uuid": "8c79c4cf-7f16-4518-b202-470178428420"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 62.0
+                    },
+                    "uuid": "25bf63fb-7fd4-4a33-976e-39b832591d5e"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 62.0
+                    },
+                    "uuid": "aeedfe48-ab08-4884-bbc4-d6a428541819"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 18.0
+                    },
+                    "uuid": "3395d8fc-d6a9-49c8-95b9-b7c2149c542b"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 18.0
+                    },
+                    "uuid": "9ba1b14a-d037-4bd8-a70d-918943189875"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 18.0
+                    },
+                    "uuid": "3395d8fc-d6a9-49c8-95b9-b7c2149c542b"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 18.0
+                    },
+                    "uuid": "c944b4f6-c322-4068-9bd0-36626d4e9c5b"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "3fd0cde0-c0d8-44b8-9314-4d5e70c867b4"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "73214890-3728-4bc7-94fa-07b6b887f677"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "3fd0cde0-c0d8-44b8-9314-4d5e70c867b4"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "f36ba4f3-77f8-4a3b-b202-67deedb4e909"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 62.0
+                    },
+                    "uuid": "4d0d0a6c-ff67-49f4-b147-8a47d65168a0"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 62.0
+                    },
+                    "uuid": "8c79c4cf-7f16-4518-b202-470178428420"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "73214890-3728-4bc7-94fa-07b6b887f677"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 42.0
+                    },
+                    "uuid": "f36ba4f3-77f8-4a3b-b202-67deedb4e909"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 18.0
+                    },
+                    "uuid": "9ba1b14a-d037-4bd8-a70d-918943189875"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 18.0
+                    },
+                    "uuid": "c944b4f6-c322-4068-9bd0-36626d4e9c5b"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 62.0
+                    },
+                    "uuid": "b9705eec-89f1-4e93-96fb-a3d2681c4fff"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 62.0
+                    },
+                    "uuid": "f7534158-4fb2-4164-a7ff-4910d0860674"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 62.0
+                    },
+                    "uuid": "b9705eec-89f1-4e93-96fb-a3d2681c4fff"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 62.0
+                    },
+                    "uuid": "cd71cc59-a1e5-4538-a41c-9a22d7542875"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 62.0
+                    },
+                    "uuid": "cd71cc59-a1e5-4538-a41c-9a22d7542875"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 62.0
+                    },
+                    "uuid": "f7534158-4fb2-4164-a7ff-4910d0860674"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "83a31519-d19d-424b-b0f8-f494650e9937"
+                },
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "afa04ca4-ca60-4d07-85d0-f4f5744b4f39"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "83a31519-d19d-424b-b0f8-f494650e9937"
+                },
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "a80589d9-11db-4e2c-96b4-14a5149d1b4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "a80589d9-11db-4e2c-96b4-14a5149d1b4a"
+                },
+                {
+                    "description": "Via [+5V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 42.0
+                    },
+                    "uuid": "afa04ca4-ca60-4d07-85d0-f4f5744b4f39"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "7363390e-79b6-434b-af04-1ce20e9444d2"
+                },
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "a3e63793-ef80-4a7f-962c-83e4bda906f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "7363390e-79b6-434b-af04-1ce20e9444d2"
+                },
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "e191946f-274d-41a9-a1fe-b771f95f3980"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "a3e63793-ef80-4a7f-962c-83e4bda906f2"
+                },
+                {
+                    "description": "Via [VIN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 55.0,
+                        "y": 68.0
+                    },
+                    "uuid": "e191946f-274d-41a9-a1fe-b771f95f3980"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 22.0
+                    },
+                    "uuid": "5ad91a2a-bf58-4924-b419-d04eac9cd927"
+                },
+                {
+                    "description": "Via [SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 22.0
+                    },
+                    "uuid": "9356c405-2eb5-4562-9a3a-845c85d70dde"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 22.0
+                    },
+                    "uuid": "5ad91a2a-bf58-4924-b419-d04eac9cd927"
+                },
+                {
+                    "description": "Via [SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 22.0
+                    },
+                    "uuid": "d7f4c4e9-a792-4a12-9618-ed79d367e927"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "Via [SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 22.0
+                    },
+                    "uuid": "9356c405-2eb5-4562-9a3a-845c85d70dde"
+                },
+                {
+                    "description": "Via [SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 22.0
+                    },
+                    "uuid": "d7f4c4e9-a792-4a12-9618-ed79d367e927"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'VIN' on F.Silkscreen",
+                    "pos": {
+                        "x": 62.0,
+                        "y": 74.8
+                    },
+                    "uuid": "63d57170-0235-4fbe-adb9-79ddab204e00"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on F.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 74.8
+                    },
+                    "uuid": "328768ae-324c-41ed-9e8b-796576dedadf"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on F.Silkscreen",
+                    "pos": {
+                        "x": 70.0,
+                        "y": 74.8
+                    },
+                    "uuid": "f241de7a-3fa1-4e45-93d5-46dc39261cde"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'VADJ' on F.Silkscreen",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 74.8
+                    },
+                    "uuid": "ad424a68-993a-487a-8de5-ab047cc4e1a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FB' on F.Silkscreen",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 74.8
+                    },
+                    "uuid": "af5a1a00-ec73-4c98-8ca6-383f1476faf1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'VOUT' on F.Silkscreen",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 74.8
+                    },
+                    "uuid": "5fc80003-6c2e-425d-813e-7eb10a5f085e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        }
+    ]
+}

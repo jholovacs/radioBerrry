@@ -211,7 +211,7 @@ def new_sheet(title: str) -> Schematic:
     sch.uuid = uid()
     sch.titleBlock = TitleBlock(
         title=title,
-        company="KJ5SKJ / radioBerrry",
+        company="KJ5SKJ / radioBerry",
         comments={1: "Radioberry preamp PSU 13.8V to 5.0-8.5V"},
     )
     sch.libSymbols = []

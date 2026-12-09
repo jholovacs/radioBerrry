@@ -19,21 +19,38 @@ FP = Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints")
 EXPORT = ROOT / "export"
 
 BOARD_W, BOARD_H = 100.0, 80.0
-USB_STEP_REL = "${KIPRJMOD}/3dmodels/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+
+# Footprints whose stock KiCad 10 STEP is missing — use project 3dmodels/.
+PROJECT_3D_MODELS = {
+    "J2": "USB_C_Receptacle_HRO_TYPE-C-31-M-12.step",
+    "L1": "L_6.3x6.3_H3.step",  # Abracon ASPI-0628 stand-in (~6×6 shielded)
+    "L2": "L_12x12mm_H6mm.step",  # Bourns SRR1260 stand-in (~12×12)
+}
 
 
-def attach_j2_usb_model(fp: pcbnew.FOOTPRINT) -> bool:
-    """Point J2 at the project AP214 STEP (stock KiCad 10 has no HRO model)."""
-    usb_step = ROOT / "3dmodels" / "USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
-    if not usb_step.is_file():
+def attach_project_3d_model(fp: pcbnew.FOOTPRINT, filename: str) -> bool:
+    """clear+Add3DModel — mutating Models()[i].m_Filename does not persist."""
+    step = ROOT / "3dmodels" / filename
+    if not step.is_file():
         return False
     fp.Models().clear()
     m = pcbnew.FP_3DMODEL()
-    m.m_Filename = USB_STEP_REL
+    m.m_Filename = f"${{KIPRJMOD}}/3dmodels/{filename}"
     m.m_Show = True
     m.m_Scale.x = m.m_Scale.y = m.m_Scale.z = 1.0
     fp.Add3DModel(m)
     return True
+
+
+def attach_j2_usb_model(fp: pcbnew.FOOTPRINT) -> bool:
+    return attach_project_3d_model(fp, PROJECT_3D_MODELS["J2"])
+
+
+def attach_missing_project_3d_models(board: pcbnew.BOARD) -> None:
+    for fp in board.GetFootprints():
+        fname = PROJECT_3D_MODELS.get(fp.GetReference())
+        if fname:
+            attach_project_3d_model(fp, fname)
 
 
 # Compact 100×80 layout (bands: USB/ESP → bucks → ADJ/sense → VIN/TP)
@@ -238,6 +255,7 @@ HIDE_SILK_REFS = {
     "Q1", "Q2", "D2", "D4", "FB1",
     "TP1", "TP2", "TP3", "TP4", "TP5", "TP6",
     "J1", "J3",  # polarity legends instead of ref on terminal body
+    "SW1", "SW2",  # functional BOOT / EN legends instead of SW refs
 }
 
 # Curated ref placements: (x, y, angle_deg, size) for 100×80.
@@ -245,8 +263,6 @@ REF_SILK = {
     "J2": (10.0, 26.0, 0, 0.9),
     "U6": (22.0, 11.0, 0, 0.95),
     "D5": (15.5, 30.5, 0, 0.85),
-    "SW1": (23.0, 30.5, 0, 0.85),
-    "SW2": (38.5, 24.0, 0, 0.85),
     "U5": (79.0, 12.0, 90, 1.0),
     "U1": (20.0, 34.5, 0, 0.95),
     "L1": (36.0, 34.0, 0, 0.9),
@@ -340,6 +356,10 @@ def main() -> None:
 
     add_silk_text(board, "USB-C", 12.0, 5.5, size=0.9, bold=True)
 
+    # Manual flash buttons (SW1 @ 28,27 = BOOT / GPIO0; SW2 @ 34,27 = EN reset)
+    add_silk_text(board, "BOOT", 24.5, 23.8, size=0.85, bold=True)
+    add_silk_text(board, "EN", 36.5, 23.8, size=0.85, bold=True)
+
     # Short TP labels south of pad row (clear of brand strip)
     for label, x in (("VIN", 62), ("5V", 66), ("3V3", 70), ("VADJ", 74), ("FB", 78), ("VOUT", 82)):
         add_silk_text(board, label, x, 74.8, size=0.65)
@@ -404,10 +424,9 @@ def main() -> None:
         board.Add(fp)
         fps[ref] = fp
 
-    # HRO STEP is not in KiCad 10 packages3D. Project file is AP214 (OCC-loadable);
-    # Onshape AP242 exports fail silently in the 3D viewer. clear+Add3DModel required —
-    # mutating Models()[i].m_Filename does not persist.
-    attach_j2_usb_model(fps["J2"])
+    # Project STEPs for footprints missing from KiCad 10 packages3D.
+    for ref, fname in PROJECT_3D_MODELS.items():
+        attach_project_3d_model(fps[ref], fname)
 
     # --- Pad net assignment ---
     set_pad_net(fps["J1"], "1", nets["VIN_RAW"])

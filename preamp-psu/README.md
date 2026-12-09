@@ -13,7 +13,8 @@ KiCad **10** project for a PCBWay-assemblable sidecar supply:
 | `sheets/*.kicad_sch` | Input, 5V/3V3, ADJ+DAC, ESP32+USB, sense/enable |
 | `preamp-psu.kicad_pcb` | 100×80 mm 2-layer board, parts placed |
 | `preamp-psu.kicad_dru` | PCBWay-oriented clearance/track rules |
-| `bom/preamp-psu-bom.csv` | Assembly BOM with MPN hints |
+| `bom/preamp-psu-bom.csv` | Turnkey BOM (MPN + LCSC); see `bom/README.md` |
+| `bom/preamp-psu-bom-pcbway.csv` | Placeable-only BOM for PCBWay PCBA upload |
 | `export/` | ERC/DRC reports, netlist, Gerber notes |
 | `scripts/generate_*.py` | Regenerators (schematic / PCB) |
 | `enclosure/` | 3D-printable case (Powerpole VIN, barrel VOUT, USB-C) |
@@ -98,6 +99,13 @@ See **[BRINGUP.md](BRINGUP.md)** for:
 - Test-point map, ESP32 GPIO / I²C addresses
 - CP2102N flash (esptool / Arduino / ESPHome) and BOOT/EN buttons
 - Step-by-step bring-up and fault tables (rails, USB, I²C, VOUT)
+
+### Buttons (silk)
+
+| Silk | Ref | Function |
+| --- | --- | --- |
+| **BOOT** | SW1 | Grounds GPIO0 — hold for download mode |
+| **EN** | SW2 | Grounds EN — tap to reset; hold BOOT + tap EN if auto-reset fails |
 
 ### Quick bring-up
 

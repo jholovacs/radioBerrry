@@ -42,23 +42,20 @@ def main():
         return n
 
     nc_a8, nc_b8 = ensure_net("NC_A8"), ensure_net("NC_B8")
-    usb_step = ROOT / "3dmodels" / "USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
     for fp in board.GetFootprints():
-        if fp.GetReference() != "J2":
-            continue
-        for p in fp.Pads():
-            if p.GetNumber() == "A8":
-                p.SetNet(nc_a8)
-            elif p.GetNumber() == "B8":
-                p.SetNet(nc_b8)
-        # Stock KiCad lacks this STEP; mutating Models()[i].m_Filename does not stick.
-        if usb_step.is_file():
-            fp.Models().clear()
-            m = pcbnew.FP_3DMODEL()
-            m.m_Filename = "${KIPRJMOD}/3dmodels/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
-            m.m_Show = True
-            m.m_Scale.x = m.m_Scale.y = m.m_Scale.z = 1.0
-            fp.Add3DModel(m)
+        if fp.GetReference() == "J2":
+            for p in fp.Pads():
+                if p.GetNumber() == "A8":
+                    p.SetNet(nc_a8)
+                elif p.GetNumber() == "B8":
+                    p.SetNet(nc_b8)
+
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_finished_board import attach_missing_project_3d_models
+
+    attach_missing_project_3d_models(board)
 
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())

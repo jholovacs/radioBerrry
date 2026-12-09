@@ -12,7 +12,11 @@ BOARD_PATH = ROOT / "preamp-psu.kicad_pcb"
 BOARD_W, BOARD_H = 100.0, 80.0
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_finished_board import HIDE_SILK_REFS, REF_SILK, attach_j2_usb_model  # noqa: E402
+from build_finished_board import (  # noqa: E402
+    HIDE_SILK_REFS,
+    REF_SILK,
+    attach_missing_project_3d_models,
+)
 
 
 def mm(v: float) -> int:
@@ -147,12 +151,31 @@ def main():
         "VIN": (6.0, 62.0, 0, 1.0),
         "VOUT": (96.5, 52.0, 90, 0.95),
         "USB-C": (12.0, 5.5, 0, 0.9),
+        "BOOT": (24.5, 23.8, 0, 0.85),
+        "EN": (36.5, 23.8, 0, 0.85),
         "Holovacs": (28.0, 76.6, 0, 1.0),
         "KJ5SKJ": (52.0, 76.6, 0, 1.0),
         "9-28V": (2.8, 70.0, 90, 0.8),
         "1.2-12V": (97.5, 64.0, 90, 0.8),
         "github.com/jholovacs/radioBerry": (8.0, 78.5, 0, 0.55),
     }
+
+    def ensure_silk(text: str, x: float, y: float, size: float, bold: bool = False):
+        for d in board.GetDrawings():
+            if d.GetClass() == "PCB_TEXT" and d.GetLayer() == pcbnew.F_SilkS and d.GetText() == text:
+                return
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(text)
+        t.SetPosition(pt(x, y))
+        t.SetLayer(pcbnew.F_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        t.SetTextThickness(mm(0.18 if bold else 0.15))
+        board.Add(t)
+
+    # SW1/SW2 functional labels (may be missing on boards built before this legend)
+    ensure_silk("BOOT", 24.5, 23.8, 0.85, bold=True)
+    ensure_silk("EN", 36.5, 23.8, 0.85, bold=True)
+
     gnd_placed = 0
     tp_labels = {"VIN", "5V", "3V3", "VADJ", "FB", "VOUT"}
     for d in board.GetDrawings():
@@ -171,6 +194,8 @@ def main():
             d.SetPosition(pt(x, y))
             d.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
             d.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
+            if t in ("BOOT", "EN"):
+                d.SetTextThickness(mm(0.18))
         elif t == "GND":
             # First GND = VIN side, second = VOUT side (order from build script).
             if gnd_placed == 0:
@@ -198,18 +223,44 @@ def main():
         elif ref.IsVisible() and pcbnew.ToMM(ref.GetTextHeight()) < 0.8:
             ref.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
 
+    # Drop stacked duplicate vias, then add stitch vias only if missing (idempotent).
+    from collections import defaultdict
+
+    via_groups: dict[tuple[float, float], list] = defaultdict(list)
+    for t in list(board.Tracks()):
+        if isinstance(t, pcbnew.PCB_VIA):
+            key = (round(pcbnew.ToMM(t.GetPosition().x), 2), round(pcbnew.ToMM(t.GetPosition().y), 2))
+            via_groups[key].append(t)
+    removed_dup = 0
+    for vias in via_groups.values():
+        for v in vias[1:]:
+            board.Delete(v)
+            removed_dup += 1
+    if removed_dup:
+        print("removed duplicate vias", removed_dup)
+
+    existing_vias = [
+        (pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y))
+        for t in board.Tracks()
+        if isinstance(t, pcbnew.PCB_VIA)
+    ]
+
+    def has_via_near(x, y, tol=0.2):
+        return any(abs(vx - x) <= tol and abs(vy - y) <= tol for vx, vy in existing_vias)
+
+    added_vias = 0
     for x, y in ((20, 62), (40, 62), (60, 18), (90, 62), (15, 42), (45, 42), (78, 22), (55, 68)):
-        if 2 < x < BOARD_W - 2 and 2 < y < BOARD_H - 2:
+        if 2 < x < BOARD_W - 2 and 2 < y < BOARD_H - 2 and not has_via_near(x, y):
             add_via(board, x, y, gnd)
+            existing_vias.append((x, y))
+            added_vias += 1
+    print("stitch vias added", added_vias)
 
     ds = board.GetDesignSettings()
     ds.m_SilkClearance = mm(0.15)
     ds.m_MinSilkTextHeight = mm(0.7)
 
-    for fp in board.GetFootprints():
-        if fp.GetReference() == "J2":
-            attach_j2_usb_model(fp)
-            break
+    attach_missing_project_3d_models(board)
 
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())

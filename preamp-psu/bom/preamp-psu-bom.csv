@@ -1,37 +1,65 @@
-Designator,Qty,Manufacturer,MPN,Package,Value,Description,LCSC/DigiKey hint
-U5,1,Espressif,ESP32-WROOM-32E-N4,RF Module,ESP32-WROOM-32E,Wi-Fi/BT MCU module,C701014
-U6,1,Silicon Labs,CP2102N-A02-GQFN28,QFN-28,CP2102N,USB-UART bridge,C524698
-J2,1,HRO,TYPE-C-31-M-12,USB-C 16P,USB_C,USB-C receptacle mid-mount,C165948
-U1,1,XLSEMI,XL1509-5.0E1,SOIC-8,XL1509-5.0,5V buck from VIN,C61063
-U2,1,AMS,AMS1117-3.3,SOT-223,AMS1117-3.3,3.3V LDO for ESP32,C6187
-U3,1,TI / clone,LM2596S-ADJ,TO-263-5,LM2596S-ADJ,Adjustable buck 5.0-8.0V,C10870
-U4,1,Microchip,MCP4725A0T-E/CH,SOT-23-6,MCP4725A0T,12-bit I2C DAC — ESP32 sets VOUT,C108161
-U7,1,TI,INA219AID,SOIC-8,INA219AID,ESP32 monitors VOUT rail + current,C34753
-Q1;Q2;Q4,3,Onsemi / Diodes,2N7002,SOT-23,2N7002,N-FET auto-reset / enable drive,C8545
-Q3,1,AOS,AO3401A,SOT-23,AO3401A,P-FET high-side enable,C311054
-D1;D2,2,,SS34,SMA,SS34,Schottky 3A 40V,C8678
-D3,1,,SS54,SMC,SS54,Schottky 5A 40V,C8679
-D5,1,,BAT54,SOD-123,BAT54,USB VBUS diode-OR,C8598
-D4,1,,LED green,0805,STATUS,Status LED,C2286
-F1,1,Littelfuse / Bourns,MF-MSMF150 / equiv,1206,2A PTC,Resettable fuse ~1.5-2A hold,C70016
-L1,1,,22uH >=2A,6.3x6.3,22uH,5V buck inductor,C1046
-L2,1,,33uH >=3A,12x12,33uH,ADJ buck inductor,C1047
-FB1,1,,Ferrite 600R@100MHz,0805,600R,Output RF bead,C1045
-R1,1,,22k 1%,0805,22k,FB top,C17618
-R2,1,,2.7k 1%,0805,2.7k,FB bottom,C25905
-R3,1,,47k 1%,0805,47k,DAC inject,C17660
-R4;R5,2,,5.1k,0402,5.1k,USB-C CC pull-downs,C25905
-R6;R7;R8;R9;R15,5,,10k,0402,10k,Pull-ups / bias,C25744
-R10;R11,2,,4.7k,0402,4.7k,I2C pull-ups,C25905
-R12,1,,1k,0402,1k,LED series,C21119
-R13,1,,0.05 ohm 1W,2512,0.05,INA219 shunt,C28005
-R14,1,,100k,0402,100k,P-FET gate pull-up,C25741
-C1;C8,2,,220uF 35V/16V,Elec 8x10.5,220uF,Bulk input / ADJ out,C43531
-C2;C6;C9;C11;C12;C14,6,,100nF 50V,0402/0805,100nF,Decoupling,C1525
-C3;C5;C13,3,,22uF/10uF 25V,0805/1206,22uF,Buck / LDO ceramics,C45783
-C4;C7,2,,100uF 25V,1206,100uF,Buck output ceramics,C1691
-C10,1,,10uF 16V,0805,10uF,ESP 3V3 bulk,C15850
-J1;J3,2,MaiXu / Phoenix,MX126-5.0-02P,TB 5.0mm 1x2,Screw 01x02,VIN and VOUT terminals,C2884824
-SW1;SW2,2,Omron,B3U-1000P,SMD,BOOT/EN,Tactile switches,C123256
-TP1-TP6,6,,Pad D1.5mm,TP,TestPoint,Probe pads,C49257
-H1-H4,4,,,M3,MountingHole_3.2mm_M3,Board mounting holes,
+Designator,Qty,Manufacturer,MPN,Package,Value,Description,LCSC,Mount,Note
+U1,1,XLSEMI,XL1509-5.0E1,SOIC-8,XL1509-5.0,5 V buck from VIN,C61063,SMT,Fixed 5 V
+U2,1,AMS / TWGMC,AMS1117-3.3,SOT-223,AMS1117-3.3,3.3 V LDO,C6187,SMT,Any AMS1117-3.3 SOT-223 OK
+U3,1,TI / TECH PUBLIC,LM2596S-ADJ,TO-263-5,LM2596S-ADJ,Adjustable buck → VADJ,C10870,SMT,C7419982 TECH PUBLIC OK substitute
+U4,1,Microchip,MCP4725A0T-E/CH,SOT-23-6,MCP4725A0,12-bit I2C DAC @ 0x60,C144198,SMT,A0 address variant required
+U5,1,Espressif,ESP32-WROOM-32E-N4,SMD module,ESP32-WROOM-32E,Wi-Fi MCU (PCB antenna),C701341,SMT,Antenna toward board top keepout
+U6,1,Silicon Labs,CP2102N-A02-GQFN28R,QFN-28-EP 5x5,CP2102N,USB–UART bridge,C964632,SMT,GQFN28 reel part
+U7,1,Texas Instruments,INA219AID,SOIC-8,INA219AID,Bus voltage + shunt monitor @ 0x40,C34753,SMT,
+Q1,1,Onsemi / JCET,2N7002,SOT-23,2N7002,DTR → ESP_EN auto-reset,C8545,SMT,
+Q2,1,Onsemi / JCET,2N7002,SOT-23,2N7002,RTS → ESP_IO0 auto-boot,C8545,SMT,
+Q3,1,AOS,AO3401A,SOT-23,AO3401A,P-FET high-side VOUT enable,C311054,SMT,
+Q4,1,Onsemi / JCET,2N7002,SOT-23,2N7002,ENABLE driver for Q3 gate,C8545,SMT,
+D1,1,MDD / equiv,SS34,SMA,SS34,VIN reverse / series Schottky 3 A,C8678,SMT,
+D2,1,MDD / equiv,SS34,SMA,SS34,XL1509 freewheel,C8678,SMT,
+D3,1,MDD / equiv,SS54,SMC,SS54,LM2596 freewheel 5 A,C8679,SMT,
+D4,1,Kinetic / equiv,19-217/GHC-YR1S2/3T,0805,Green LED,ENABLE status LED,C72037,SMT,Any green 0805 LED OK
+D5,1,Diodes / equiv,BAT54,SOD-123,BAT54,USB VBUS diode-OR into +5 V,C8598,SMT,
+F1,1,Bourns,MF-MSMF150-2,1206,1.5 A PTC,Resettable input fuse,C70016,SMT,Hold ~1.5 A / trip ~3 A class
+L1,1,Abracon,ASPI-0628-220M-T1,SMD 6x6,22 uH,XL1509 buck inductor,C1331861,SMT,+5 V rail; Isat 1.3 A OK for digital load
+L2,1,Bourns,SRR1260-330M,SMD 12.5x12.5,33 uH,LM2596 buck inductor,C840528,SMT,Fits L_12x12mm_H6mm land; ≥2.8 A Isat
+FB1,1,TDK,MPZ2012S601AT000,0805,600 R @ 100 MHz,VOUT ferrite bead 2 A,C21519,SMT,
+R1,1,YAGEO,RC0805FR-0722KL,0805,22 k 1%,FB top,C17561,SMT,
+R2,1,YAGEO,RC0805FR-072K7L,0805,2.7 k 1%,FB bottom,C17540,SMT,
+R3,1,YAGEO,RC0805FR-0747KL,0805,47 k 1%,DAC inject into FB,C17709,SMT,
+R4,1,YAGEO,RC0402FR-075K1L,0402,5.1 k 1%,USB-C CC1,C25905,SMT,
+R5,1,YAGEO,RC0402FR-075K1L,0402,5.1 k 1%,USB-C CC2,C25905,SMT,
+R6,1,YAGEO,RC0402FR-0710KL,0402,10 k 1%,DTR pull-up,C25744,SMT,
+R7,1,YAGEO,RC0402FR-0710KL,0402,10 k 1%,RTS pull-up,C25744,SMT,
+R8,1,YAGEO,RC0402FR-0710KL,0402,10 k 1%,ESP_IO0 pull-up,C25744,SMT,
+R9,1,YAGEO,RC0402FR-0710KL,0402,10 k 1%,ESP_EN pull-up,C25744,SMT,
+R10,1,YAGEO,RC0402FR-074K7L,0402,4.7 k 1%,I2C SDA pull-up,C25900,SMT,
+R11,1,YAGEO,RC0402FR-074K7L,0402,4.7 k 1%,I2C SCL pull-up,C25900,SMT,
+R12,1,YAGEO,RC0402FR-071KL,0402,1 k 1%,LED series,C21119,SMT,
+R13,1,YAGEO,RL2512FK-070R05L,2512,0.05 Ω 1%,INA219 shunt ~1 W,C28005,SMT,Confirm LCSC maps to 50 mΩ 2512
+R14,1,YAGEO,RC0402FR-07100KL,0402,100 k 1%,Q3 gate pull-up,C25741,SMT,
+R15,1,YAGEO,RC0402FR-0710KL,0402,10 k 1%,ENABLE pull-down,C25744,SMT,
+C1,1,CapXon / equiv,KF 220uF 35V,SMD 8x10.5,220 uF 35 V,VIN bulk (9–28 V bus),C43531,SMT,Must be ≥35 V rating
+C2,1,Samsung / YAGEO,CL21B104KBFNNNE,0805,100 nF 50 V,VIN HF bypass,C14663,SMT,
+C3,1,Samsung / Murata,CL31A106KAHNNNE,1206,10 uF 25 V,XL1509 input ceramic,C31654,SMT,10–22 uF 25 V 1206 OK
+C4,1,Samsung / Murata,CL31A107MQHNNNE,1206,100 uF 6.3 V,XL1509 output ceramic,C1691,SMT,≥6.3 V on +5 V OK; 10–100 uF
+C5,1,Samsung / Murata,CL21A226MQQNNNE,0805,22 uF 6.3 V,AMS1117 output,C45783,SMT,
+C6,1,Samsung / YAGEO,CL21B104KBFNNNE,0805,100 nF 50 V,+3V3 bypass,C14663,SMT,
+C7,1,Samsung / Murata,CL31A106KAHNNNE,1206,10 uF 25 V,LM2596 input ceramic,C31654,SMT,
+C8,1,CapXon / equiv,KF 220uF 16V,SMD 8x10.5,220 uF 16 V,VADJ bulk,C96225,SMT,≥16 V; 25 V OK substitute
+C9,1,Samsung / YAGEO,CL21B104KBFNNNE,0805,100 nF 50 V,MCP4725 decoupling,C14663,SMT,
+C10,1,Samsung / Murata,CL21A106KOQNNNE,0805,10 uF 16 V,ESP32 +3V3 bulk,C15850,SMT,
+C11,1,Samsung / YAGEO,CL05B104KO5NNNC,0402,100 nF 16 V,ESP32 bypass,C1525,SMT,
+C12,1,Samsung / YAGEO,CL05B104KO5NNNC,0402,100 nF 16 V,INA219 decoupling,C1525,SMT,
+C13,1,Samsung / Murata,CL21A106KAYNNNE,0805,10 uF 25 V,VOUT ceramic,C15850,SMT,≥25 V required (VOUT to 12 V)
+C14,1,Samsung / YAGEO,CL21B104KBFNNNE,0805,100 nF 50 V,VOUT HF bypass,C14663,SMT,
+J1,1,MaiXu,MX126-5.0-02P,TB P5.00 1x2,Screw terminal,VIN screw terminal,C2884824,THT,Selective solder / hand — pad 1=VIN+
+J2,1,HRO,TYPE-C-31-M-12,USB-C 16P mid-mount,USB_C,USB-C receptacle,C165948,SMT,Mid-mount; A8/B8 NC
+J3,1,MaiXu,MX126-5.0-02P,TB P5.00 1x2,Screw terminal,VOUT screw terminal,C2884824,THT,Selective solder / hand — pad 1=VOUT+
+SW1,1,Omron,B3U-1000P,SMD tactile,BOOT,ESP32 BOOT,C123256,SMT,
+SW2,1,Omron,B3U-1000P,SMD tactile,EN,ESP32 EN / reset,C123256,SMT,
+TP1,1,—,—,Pad D1.5 mm,VIN,Test point,DNP,DNP,Copper pad only — do not place
+TP2,1,—,—,Pad D1.5 mm,+5V,Test point,DNP,DNP,Copper pad only — do not place
+TP3,1,—,—,Pad D1.5 mm,+3V3,Test point,DNP,DNP,Copper pad only — do not place
+TP4,1,—,—,Pad D1.5 mm,VADJ,Test point,DNP,DNP,Copper pad only — do not place
+TP5,1,—,—,Pad D1.5 mm,FB,Test point,DNP,DNP,Copper pad only — do not place
+TP6,1,—,—,Pad D1.5 mm,VOUT,Test point,DNP,DNP,Copper pad only — do not place
+H1,1,—,—,M3 3.2 mm,Mounting,Mounting hole,DNP,DNP,No part
+H2,1,—,—,M3 3.2 mm,Mounting,Mounting hole,DNP,DNP,No part
+H3,1,—,—,M3 3.2 mm,Mounting,Mounting hole,DNP,DNP,No part
+H4,1,—,—,M3 3.2 mm,Mounting,Mounting hole,DNP,DNP,No part

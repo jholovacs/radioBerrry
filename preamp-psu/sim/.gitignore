@@ -1,0 +1,8 @@
+results/
+ltspice/*.log
+ltspice/*.raw
+ltspice/*.op.raw
+ltspice/*.db
+ltspice/_tmp_*/
+firmware/.pio/
+*.net

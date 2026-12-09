@@ -1,0 +1,32 @@
+* preamp-psu high-side enable path (idealized)
+* VSENSE -- R14(100k) -- PGATE -- Q3(P) -- VOUT
+* ENABLE -- R15(10k) to GND; Q4 N-FET pulls PGATE low when ENABLE high
+*
+* When ENABLE=0: PGATE≈VSENSE → P-FET off → VOUT≈0
+* When ENABLE=1: PGATE≈0 → P-FET on → VOUT≈VSENSE
+
+Vbus VSENSE 0 7
+R14 VSENSE PGATE 100k
+R15 ENABLE 0 10k
+
+* Q4 as controlled switch: ENABLE high shorts PGATE to GND
+Sq4 PGATE 0 ENABLE 0 SWQ4
+.model SWQ4 SW(Vt=1.5 Ron=10 Roff=100Meg)
+
+* Q3 P-channel as switch: on when V(PGATE,VSENSE) is sufficiently negative
+* Use voltage-controlled switch from VSENSE to VOUT gated by (VSENSE-PGATE)
+Eqgate CTRL 0 VALUE={V(VSENSE)-V(PGATE)}
+Sq3 VSENSE VOUT CTRL 0 SWQ3
+.model SWQ3 SW(Vt=2 Ron=0.05 Roff=100Meg)
+
+Rload VOUT 0 100
+
+.param Ven=0
+Ven ENABLE 0 {Ven}
+.step param Ven LIST 0 3.3
+.op
+.meas OP vout FIND V(VOUT)
+.meas OP pgate FIND V(PGATE)
+.meas OP enable FIND V(ENABLE)
+.meas OP vsense FIND V(VSENSE)
+.end

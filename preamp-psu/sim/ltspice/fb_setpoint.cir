@@ -1,0 +1,23 @@
+* preamp-psu FB / DAC setpoint (R1=22k, R2=2.7k, R3=47k, LM2596 Vref=1.23V)
+* Ideal ADJ buck holds FB at Vref; VADJ solves from KCL at FB.
+*
+* KCL @ FB=1.23:
+*   (VADJ-1.23)/R1 + (VDAC-1.23)/R3 = 1.23/R2
+*   VADJ = 1.23*(1 + R1/R2 + R1/R3) - (R1/R3)*VDAC
+*
+* Raising DAC_OUT therefore *lowers* VADJ (DESIGN.md polarity note is inverted).
+
+Vref FB 0 1.23
+R1 VADJ FB 22k
+R2 FB 0 2.7k
+R3 DAC FB 47k
+Bbuck VADJ 0 V=1.23*(1 + 22k/2.7k + 22k/47k) - (22k/47k)*V(DAC)
+
+.param Vdac=0
+Vdac DAC 0 {Vdac}
+.step param Vdac LIST 0 1.23 1.65 2.5 3.3
+.op
+.meas OP vadj FIND V(VADJ)
+.meas OP vfb FIND V(FB)
+.meas OP vdac FIND V(DAC)
+.end

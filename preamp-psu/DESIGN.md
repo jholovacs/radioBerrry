@@ -142,7 +142,7 @@ Powers ESP32, CP2102N digital, MCP4725, INA219, I²C pull-ups, BOOT/EN pull-ups.
 | **TP4** | Pad | `VADJ` | Before enable FET |
 | **TP5** | Pad | `FB` | Feedback / DAC node |
 
-Raising `DAC_OUT` injects current into `FB` and **raises** VADJ (firmware must clamp for the preamp).
+Raising `DAC_OUT` injects current into `FB` and **lowers** VADJ (LM2596 holds FB at 1.23 V; see `sim/`). With stuffed R1/R2/R3 the span is ~10.3–11.8 V — retune R2/R3 for a 5–8 V preamp window; firmware still clamps.
 
 ### 5. Sense, enable, output (`U7` / `Q3` / `Q4`)
 
@@ -174,8 +174,10 @@ Raising `DAC_OUT` injects current into `FB` and **raises** VADJ (firmware must c
 | **Q2** | 2N7002 | G=`RTS`, S=`GND`, D=`ESP_IO0` | Auto-boot (IO0) |
 | **R6**, **R7** | 10 kΩ | DTR/RTS → `+3V3` | Idle high on DTR/RTS |
 | **R8**, **R9** | 10 kΩ | `+3V3` → `ESP_IO0` / `ESP_EN` | Boot / EN pull-ups |
-| **SW1** | Tactile | `ESP_IO0`–`GND` | Manual **BOOT** |
-| **SW2** | Tactile | `ESP_EN`–`GND` | Manual **EN** / reset |
+| **SW1** | Tactile | `ESP_IO0`–`GND` | Manual **BOOT** (silk **BOOT**) |
+| **SW2** | Tactile | `ESP_EN`–`GND` | Manual **EN** / reset (silk **EN**) |
+
+Silk next to the buttons reads **BOOT** (SW1) and **EN** (SW2). Hold BOOT, tap EN, release BOOT to force download mode if USB auto-reset fails.
 
 Typical esptool auto-reset: DTR/RTS toggle EN and IO0 into download mode without holding buttons.
 

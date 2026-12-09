@@ -1,0 +1,16 @@
+* preamp-psu fixed rails: VIN → ideal LM2596-5 → +5V → AMS1117-3.3 → +3V3
+* Confirms divider / LDO drop under light digital load (ESP32 + I2C peripherals).
+
+Vin VIN 0 13.8
+* Ideal 5V buck
+B5 V5 0 V=5
+R5load V5 0 50
+* Ideal 3.3V LDO from 5V (dropout check: V5 must stay above 3.3+0.1)
+B33 V33 0 V=3.3
+R33load V33 0 100
+
+.op
+.meas OP vin FIND V(VIN)
+.meas OP v5 FIND V(V5)
+.meas OP v33 FIND V(V33)
+.end

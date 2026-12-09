@@ -10,7 +10,7 @@ Open these first (no KiCad skill required):
 | [previews/silk_cu.png](previews/silk_cu.png) | Silk + copper inspection |
 | [previews/f_cu.svg](previews/f_cu.svg) | Top copper only |
 | [previews/b_cu.svg](previews/b_cu.svg) | Bottom copper only |
-| [../bom/preamp-psu-bom.csv](../bom/preamp-psu-bom.csv) | Parts list for PCBWay |
+| [../bom/preamp-psu-bom-pcbway.csv](../bom/preamp-psu-bom-pcbway.csv) | Turnkey PCBA BOM (LCSC locked) |
 | [preamp-psu-pos.csv](preamp-psu-pos.csv) | Pick-and-place |
 | [gerbers/](gerbers/) | Gerber + drill set |
 | [drc.rpt](drc.rpt) | Latest DRC report |
@@ -34,6 +34,7 @@ Open these first (no KiCad skill required):
 - **J3** `VOUT adj` — hardware **1.2–12 VDC** (firmware clamp **5–8 V** typical)
 - **J2** USB-C firmware (CP2102N)
 - **U5** ESP32-WROOM-32E
+- **BOOT** (SW1) / **EN** (SW2) — silk next to the tactiles; manual download / reset
 - **U1/L1** 5 V · **U2** 3.3 V · **U3/L2/C8** ADJ buck
 - **U4** MCP4725 set · **U7** INA219 monitor · **Q3** enable FET
 - **TP1–TP6** south row (VIN / 5V / 3V3 / VADJ / FB / VOUT)

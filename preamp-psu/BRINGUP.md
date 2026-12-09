@@ -64,7 +64,11 @@ Enclosure Powerpole / barrel pigtails land on J1 / J3 the same way.
 | Boot strap | GPIO0 | ESP_IO0 (SW1, auto-reset via RTS) |
 | Chip enable | EN | ESP_EN (SW2, auto-reset via DTR) |
 
-**SW1** = BOOT (hold while reset to force download). **SW2** = EN / reset.  
+| Silk | Ref | Net | Use |
+| --- | --- | --- | --- |
+| **BOOT** | SW1 | `ESP_IO0` → GND | Hold to force download / boot strap low |
+| **EN** | SW2 | `ESP_EN` → GND | Tap to reset; with BOOT held, enters download |
+
 **D4** is tied to the ENABLE net (status); confirm on/off sense on first article.
 
 ---

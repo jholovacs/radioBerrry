@@ -1,16 +1,12 @@
 ** Drc report for preamp-psu.kicad_pcb **
-** Created on 2026-12-09T11:47:15 **
+** Created on 2026-12-09T12:06:18 **
 ** Report includes: Errors, Warnings **
 
-** Found 60 DRC violations **
-[clearance]: Clearance violation (rule 'PCBWay min clearance' clearance 0.1500 mm; actual 0.0270 mm)
-    Rule: PCBWay min clearance; error
-    @(15.0000 mm, 42.0000 mm): Via [GND] on F.Cu - B.Cu
-    @(15.8270 mm, 42.4069 mm): Track [+5V] on F.Cu, length 1.0290 mm
+** Found 61 DRC violations **
 [clearance]: Clearance violation (rule 'PCBWay min clearance' clearance 0.1500 mm; actual 0.1217 mm)
     Rule: PCBWay min clearance; error
-    @(16.3294 mm, 42.9093 mm): Track [+5V] on F.Cu, length 0.7105 mm
     @(15.0000 mm, 42.0000 mm): Via [GND] on F.Cu - B.Cu
+    @(16.3294 mm, 42.9093 mm): Track [+5V] on F.Cu, length 0.7105 mm
 [drill_out_of_range]: Hole size out of range (rule 'PCBWay min hole' min hole 0.3000 mm; actual 0.2000 mm)
     Rule: PCBWay min hole; error
     @(55.1000 mm, 12.7600 mm): PTH pad 39 [GND] of U5
@@ -70,10 +66,64 @@
     @(19.2487 mm, 41.9050 mm): Track [VIN] on F.Cu, length 0.3807 mm
 [track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
     Rule: Power track width; error
+    @(84.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(89.5200 mm, 30.0000 mm): Track [+3V3] on F.Cu, length 3.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
     @(86.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.9050 mm
 [track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
     Rule: Power track width; error
     @(84.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(84.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(86.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.9050 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(84.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(86.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.9050 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(84.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(86.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.9050 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(89.5200 mm, 30.0000 mm): Track [+3V3] on F.Cu, length 3.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(84.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(89.5200 mm, 30.0000 mm): Track [+3V3] on F.Cu, length 3.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(84.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(89.5200 mm, 30.0000 mm): Track [+3V3] on F.Cu, length 3.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(86.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.9050 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(89.5200 mm, 30.0000 mm): Track [+3V3] on F.Cu, length 3.0000 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(86.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.9050 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(86.4750 mm, 35.9050 mm): Track [+3V3] on F.Cu, length 2.9050 mm
+[track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
+    Rule: Power track width; error
+    @(89.5200 mm, 30.0000 mm): Track [+3V3] on F.Cu, length 3.0000 mm
 [track_width]: Track width (rule 'Power track width' min width 0.8000 mm; actual 0.2500 mm)
     Rule: Power track width; error
     @(89.5200 mm, 30.0000 mm): Track [+3V3] on F.Cu, length 3.0000 mm
@@ -119,98 +169,27 @@
     Rule: board setup constraints silk; warning
     @(0.0000 mm, 80.0000 mm): Segment on Edge.Cuts
     @(2.0000 mm, 22.7000 mm): Segment of J2 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0367 mm)
-    Rule: board setup constraints silk; warning
-    @(20.0000 mm, 70.0000 mm): Reference field of J1
-    @(18.8120 mm, 70.5000 mm): Segment of J1 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; warning
-    @(19.6200 mm, 65.8800 mm): Segment of J1 on F.Silkscreen
-    @(20.0000 mm, 70.0000 mm): Reference field of J1
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; warning
-    @(20.0000 mm, 70.0000 mm): Reference field of J1
-    @(18.8120 mm, 69.5000 mm): Segment of J1 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; warning
-    @(9.5000 mm, 65.5000 mm): PCB text 'VIN+' on F.Silkscreen
-    @(8.8800 mm, 73.9200 mm): Segment of J1 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; warning
-    @(9.5000 mm, 65.5000 mm): PCB text 'VIN+' on F.Silkscreen
-    @(8.8800 mm, 65.8800 mm): Segment of J1 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1352 mm)
-    Rule: board setup constraints silk; warning
-    @(22.0000 mm, 63.5000 mm): PCB text '13.8V typ' on F.Silkscreen
-    @(24.0000 mm, 64.5000 mm): Reference field of F1
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1402 mm)
-    Rule: board setup constraints silk; warning
-    @(57.0000 mm, 34.0000 mm): Reference field of D4
-    @(56.0000 mm, 34.5000 mm): Reference field of U2
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1147 mm)
-    Rule: board setup constraints silk; warning
-    @(50.0000 mm, 48.0000 mm): Reference field of L2
-    @(43.7000 mm, 47.7000 mm): Segment of L2 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0775 mm)
-    Rule: board setup constraints silk; warning
-    @(27.8464 mm, 32.3800 mm): Segment of R8 on F.Silkscreen
-    @(28.0000 mm, 32.0000 mm): Reference field of D2
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0358 mm)
-    Rule: board setup constraints silk; warning
-    @(27.8464 mm, 31.6200 mm): Segment of R8 on F.Silkscreen
-    @(28.0000 mm, 32.0000 mm): Reference field of D2
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1257 mm)
-    Rule: board setup constraints silk; warning
-    @(24.0000 mm, 20.0000 mm): Reference field of Q2
-    @(24.6100 mm, 20.6100 mm): Segment of U6 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1435 mm)
-    Rule: board setup constraints silk; warning
-    @(24.6100 mm, 19.8850 mm): Segment of U6 on F.Silkscreen
-    @(24.0000 mm, 20.0000 mm): Reference field of Q2
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0461 mm)
-    Rule: board setup constraints silk; warning
-    @(91.5000 mm, 55.5000 mm): PCB text 'VOUT+' on F.Silkscreen
-    @(88.3000 mm, 56.0800 mm): Segment of J3 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1459 mm)
-    Rule: board setup constraints silk; warning
-    @(91.5000 mm, 55.5000 mm): PCB text 'VOUT+' on F.Silkscreen
-    @(91.1200 mm, 56.0800 mm): Segment of J3 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; warning
-    @(86.0000 mm, 52.5000 mm): Reference field of U4
-    @(88.0000 mm, 52.5000 mm): PCB text 'VOUT' on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(51.0000 mm, 70.0000 mm): Reference field of C1
-    @(49.7000 mm, 70.0000 mm): Pad 2 [GND] of C1 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(28.0000 mm, 32.0000 mm): Reference field of D2
-    @(27.4900 mm, 32.0000 mm): Pad 1 [+3V3] of R8 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(56.0000 mm, 34.5000 mm): Reference field of U2
-    @(54.9375 mm, 34.0000 mm): Pad 2 [ENABLE] of D4 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(28.0000 mm, 32.0000 mm): Reference field of D2
-    @(28.5100 mm, 32.0000 mm): Pad 2 [ESP_IO0] of R8 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(24.0000 mm, 20.0000 mm): Reference field of Q2
-    @(23.5000 mm, 20.4500 mm): Pad 14 [<no net>] of U6 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(24.0000 mm, 20.0000 mm): Reference field of Q2
-    @(22.0000 mm, 18.0000 mm): Pad 29 [GND] of U6 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(24.0000 mm, 20.0000 mm): Reference field of Q2
-    @(24.4500 mm, 19.5000 mm): Pad 15 [<no net>] of U6 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(68.5000 mm, 56.0000 mm): Reference field of C8
-    @(67.7000 mm, 56.0000 mm): Pad 2 [GND] of C8 on F.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.5500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(8.0000 mm, 78.5000 mm): PCB text 'github.com/jholovacs/radioBerry' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(62.0000 mm, 74.8000 mm): PCB text 'VIN' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(66.0000 mm, 74.8000 mm): PCB text '5V' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(70.0000 mm, 74.8000 mm): PCB text '3V3' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(74.0000 mm, 74.8000 mm): PCB text 'VADJ' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(78.0000 mm, 74.8000 mm): PCB text 'FB' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.7000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; warning
+    @(82.0000 mm, 74.8000 mm): PCB text 'VOUT' on F.Silkscreen
 
 ** Found 29 unconnected pads **
 [unconnected_items]: Missing connection between items
@@ -327,8 +306,8 @@
     @(18.0000 mm, 7.0000 mm): Zone [+3V3] on F.Cu, priority 1
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(70.0000 mm, 72.0000 mm): Pad 1 [+3V3] of TP3 on F.Cu
     @(18.0000 mm, 7.0000 mm): Zone [+3V3] on F.Cu, priority 1
+    @(70.0000 mm, 72.0000 mm): Pad 1 [+3V3] of TP3 on F.Cu
 
 ** Found 0 Footprint errors **
 

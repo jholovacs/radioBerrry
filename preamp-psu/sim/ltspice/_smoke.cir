@@ -1,0 +1,5 @@
+* smoke test
+V1 n001 0 5
+R1 n001 0 1k
+.tran 1m
+.end

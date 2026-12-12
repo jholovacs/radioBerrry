@@ -10,9 +10,9 @@
 //   - Radioberry RX/TX SMAs face the SD-card end (opposite Ethernet).
 //   - Short SMA jumpers between Radioberry and preamp stay INSIDE the case;
 //     they need ~50 mm of free bay on that end — not wall cutouts.
-//   - Preamp ANT faces the Ethernet/USB end but the HAT/preamp does not
-//     reach as far as the Pi USB/Eth shells, so ANT exits via a panel SMA
-//     bulkhead on the Ethernet-end wall + a short internal jumper.
+//   - Preamp ANT faces the Ethernet/USB end but is recessed — the HAT/preamp
+//     does not reach the Pi USB/Eth shells — so the Ethernet-end wall needs a
+//     ≥10 mm access hole so a cable can reach the board SMA.
 //   - 8.4 VDC preamp feed is a single rear-wall (GPIO-side) panel jack /
 //     pigtail exit. No SDR-port holes on that wall.
 //
@@ -61,13 +61,12 @@ dc_jack_x_from_pi = 42.0;  // mid-stack; clear of lid boss
 dc_jack_z_above_pcb = 22.0;
 
 /* [Preamp ANT — Ethernet / USB end wall] */
-// Board ANT is on the Ethernet side of the preamp but inset from the Pi USB
- // shells (~HAT ends near Pi X=65). Panel bulkhead sits on the case wall
- // above Ethernet; run a short SMA jumper from board ANT → bulkhead inside.
+// Board ANT is on the Ethernet side of the preamp but recessed (~HAT ends
+ // near Pi X=65, short of the USB/Eth shells). Keep wall geometry; open a
+ // ≥10 mm hole so a cable/connector can reach the recessed SMA.
 ant_y_from_pi = 23.0;      // along the Ethernet-end wall
 ant_z_above_pcb = 34.0;    // stacked SMA centre — measure and tweak
-ant_bulkhead_d = 6.7;      // SMA female bulkhead (~1/4-36)
-ant_bulkhead_flat_d = 12.0; // inner hex/nut clearance recess
+ant_access_d = 12.0;       // ≥10 mm wide; default 12 mm for connector clearance
 include_mic_cutout = false; // AURSINC MIC jack — enable if you use it
 mic_d = 8.2;
 mic_x_from_pi = 20.0;
@@ -230,26 +229,16 @@ module mic_cutout() {
                 cylinder(d = mic_d + port_clearance, h = wall + 4, center = true);
 }
 
-module ant_bulkhead_cutout() {
-    // Ethernet-end wall, above the RJ45 / USB bodies, aligned with board ANT Y
+module ant_access_cutout() {
+    // Ethernet-end wall, above RJ45 / USB — large enough to reach recessed ANT
+    assert(ant_access_d >= 10, "ANT access hole must be at least 10 mm wide");
     translate([
         outer_x - wall / 2,
         pi_oy + ant_y_from_pi,
         pi_oz + pi_pcb_t + ant_z_above_pcb
     ])
         rotate([0, 90, 0])
-            cylinder(d = ant_bulkhead_d + port_clearance, h = wall + 4, center = true);
-}
-
-module ant_bulkhead_nut_pocket() {
-    // Shallow inner recess so a bulkhead nut / washer seats flat
-    translate([
-        outer_x - wall - 0.2,
-        pi_oy + ant_y_from_pi,
-        pi_oz + pi_pcb_t + ant_z_above_pcb
-    ])
-        rotate([0, 90, 0])
-            cylinder(d = ant_bulkhead_flat_d, h = 1.2, center = true, $fn = 6);
+            cylinder(d = ant_access_d + port_clearance, h = wall + 4, center = true);
 }
 
 module intake_vents() {
@@ -285,17 +274,45 @@ module pi_standoffs() {
 }
 
 module lid_screw_bosses() {
-    boss_h = min(10, inner_z - 1);
+    // Full-height posts: tops meet the lid so M3 screws have something to bite.
+    // Earlier builds only raised ~10 mm stubs from the floor — useless at the rim.
+    boss_h = inner_z;
+    pilot_depth = use_heatset_inserts ? heatset_depth : 14;
     id = use_heatset_inserts ? heatset_id : lid_boss_id;
+    brace_t = 2.0;
     for (b = lid_bosses) {
-        translate([b[0], b[1], floor_t]) {
+        bx = b[0];
+        by = b[1];
+        // Distances from boss centre to inner faces of the nearest walls
+        to_left = bx - wall;
+        to_right = outer_x - wall - bx;
+        to_front = by - wall;
+        to_back = outer_y - wall - by;
+        translate([bx, by, floor_t]) {
             difference() {
                 union() {
                     cylinder(d = boss_d, h = boss_h);
-                    cylinder(d1 = boss_d + 2.5, d2 = boss_d, h = 2.0);
+                    cylinder(d1 = boss_d + 3.0, d2 = boss_d, h = 3.0);
+                    // Ribs tying each corner post to the two nearest walls
+                    if (to_left <= to_right)
+                        translate([-to_left, -brace_t / 2, 0])
+                            cube([to_left, brace_t, boss_h]);
+                    else
+                        translate([0, -brace_t / 2, 0])
+                            cube([to_right, brace_t, boss_h]);
+                    if (to_front <= to_back)
+                        translate([-brace_t / 2, -to_front, 0])
+                            cube([brace_t, to_front, boss_h]);
+                    else
+                        translate([-brace_t / 2, 0, 0])
+                            cube([brace_t, to_back, boss_h]);
                 }
-                translate([0, 0, boss_h - (use_heatset_inserts ? heatset_depth : boss_h) - eps])
-                    cylinder(d = id, h = (use_heatset_inserts ? heatset_depth : boss_h) + 2 * eps);
+                // Pilot / insert only in the top — leave the column mostly solid
+                translate([0, 0, boss_h - pilot_depth - eps])
+                    cylinder(d = id, h = pilot_depth + 2 * eps);
+                // Lead-in chamfer at the rim for the screw tip
+                translate([0, 0, boss_h - 1.2])
+                    cylinder(d1 = id, d2 = id + 1.6, h = 1.2 + eps);
             }
         }
     }
@@ -322,8 +339,7 @@ module base() {
         pi_sd_cutout();
         dc_jack_cutout();
         mic_cutout();
-        ant_bulkhead_cutout();
-        ant_bulkhead_nut_pocket();
+        ant_access_cutout();
         intake_vents();
 
         translate([wall / 2, wall / 2, outer_z - 1.2])
@@ -421,14 +437,15 @@ module ghost_stack() {
     color([0.2, 0.2, 0.2, 0.45])
         translate([wall + 6, pi_oy + 18, pi_oz + pi_pcb_t + 18])
             cube([side_clear - 10, 20, 8]);
-    // Board ANT (inset) + jumper toward Ethernet-wall bulkhead
+    // Recessed board ANT + cable path out the ≥10 mm Ethernet-wall hole
     color([0.9, 0.8, 0.2, 0.7])
         translate([pi_ox + 60.5, pi_oy + ant_y_from_pi, pi_oz + pi_pcb_t + ant_z_above_pcb])
             rotate([0, 90, 0])
                 cylinder(d = 6.5, h = 8, center = true);
     color([0.85, 0.75, 0.15, 0.5])
-        translate([pi_ox + 64, pi_oy + ant_y_from_pi - 1.5, pi_oz + pi_pcb_t + ant_z_above_pcb - 1.5])
-            cube([outer_x - wall - (pi_ox + 64), 3, 3]);
+        translate([pi_ox + 64, pi_oy + ant_y_from_pi - ant_access_d / 2,
+                   pi_oz + pi_pcb_t + ant_z_above_pcb - ant_access_d / 2])
+            cube([outer_x - wall - (pi_ox + 64), ant_access_d, ant_access_d]);
     color([0.1, 0.1, 0.1, 0.4])
         translate([
             pi_ox + fan_cx_from_pi - fan_size / 2,
@@ -457,6 +474,6 @@ if (part == "base") {
     echo(str("RF jumper bay (left): ", side_clear, " mm"));
     echo(str("Inner cavity height: ", inner_z, " mm"));
     echo(str("Pi origin: ", pi_ox, ", ", pi_oy, ", PCB underside Z=", pi_oz));
-    echo(str("ANT bulkhead on Ethernet wall at Y=", pi_oy + ant_y_from_pi,
-             " Z=", pi_oz + pi_pcb_t + ant_z_above_pcb));
+    echo(str("ANT access Ø", ant_access_d, " mm on Ethernet wall at Y=",
+             pi_oy + ant_y_from_pi, " Z=", pi_oz + pi_pcb_t + ant_z_above_pcb));
 }
